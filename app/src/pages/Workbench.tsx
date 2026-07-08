@@ -50,8 +50,6 @@ const quickActionsAdmin = [
   { label: '设备采购', icon: Package, color: 'bg-indigo-500', route: '/app/business' },
   { label: '硬件商城', icon: ShoppingBag, color: 'bg-amber-500', route: '/app/business' },
   { label: '活动报名', icon: Flag, color: 'bg-teal-500', route: '', action: 'activity' },
-  { label: '新增商户', icon: Plus, color: 'bg-green-500', route: '/app/merchants/register' },
-  { label: '扫码激活', icon: ScanLine, color: 'bg-blue-500', route: '/app/scan' },
 ]
 
 const quickActionsStaff = [
@@ -60,8 +58,6 @@ const quickActionsStaff = [
   { label: '设备采购', icon: Package, color: 'bg-indigo-500', route: '/app/business' },
   { label: '硬件商城', icon: ShoppingBag, color: 'bg-amber-500', route: '/app/business' },
   { label: '活动报名', icon: Flag, color: 'bg-teal-500', route: '', action: 'activity' },
-  { label: '新增商户', icon: Plus, color: 'bg-green-500', route: '/app/merchants/register' },
-  { label: '扫码激活', icon: ScanLine, color: 'bg-blue-500', route: '/app/scan' },
 ]
 
 function formatAmount(cents: number) {
@@ -241,7 +237,7 @@ export default function Workbench() {
           )}
         >
           <Smartphone className="w-3.5 h-3.5" />
-          小展 AI 音箱
+          旺宝精灵
         </button>
       </div>
 
@@ -259,12 +255,20 @@ export default function Workbench() {
       ) : (
         <div className="grid grid-cols-2 gap-3">
           <div className="bg-indigo-50/70 rounded-xl p-3">
-            <div className="text-xs text-gray-500 mb-1">订阅商户</div>
+            <div className="text-xs text-gray-500 mb-1">商户试用</div>
+            <div className="text-lg font-bold text-gray-900">{formatCount(businessData.trialMerchantCount)}</div>
+          </div>
+          <div className="bg-indigo-50/70 rounded-xl p-3">
+            <div className="text-xs text-gray-500 mb-1">商户订阅</div>
             <div className="text-lg font-bold text-gray-900">{formatCount(businessData.subscriptionMerchantCount)}</div>
           </div>
           <div className="bg-indigo-50/70 rounded-xl p-3">
-            <div className="text-xs text-gray-500 mb-1">续费商户</div>
+            <div className="text-xs text-gray-500 mb-1">商户续费</div>
             <div className="text-lg font-bold text-gray-900">{formatCount(businessData.renewalMerchantCount)}</div>
+          </div>
+          <div className="bg-indigo-50/70 rounded-xl p-3">
+            <div className="text-xs text-gray-500 mb-1">新增门店</div>
+            <div className="text-lg font-bold text-gray-900">{formatCount(businessData.newBoundStoreCount)}</div>
           </div>
         </div>
       )}
@@ -575,14 +579,16 @@ export default function Workbench() {
     if (!user?.id) return
     const member = teamMembers.find(m => m.id === user.id)
     if (!member) return
-    // 保存排序（用自定义弹窗中的可见性过滤，而非模块计算出的可见性）
     const orderedVisible = dragOrder.filter(k => customVisible[k] !== false)
+    // 使用 updateTeamMember 持久化个人偏好
     updateTeamMember(user.id, {
+      ...member,
       workbenchModules: { ...customVisible },
       workbenchOrder: orderedVisible,
-    } as Partial<typeof member>)
-    setShowCustomize(false)
+    })
+    // 先弹 toast，再关闭弹窗
     success('工作台配置已保存')
+    setShowCustomize(false)
   }, [user, teamMembers, dragOrder, customVisible, updateTeamMember, success])
 
   return (

@@ -9,7 +9,7 @@ import { cn } from '@/lib/utils'
 export default function TeamMemberDetail() {
   const { id } = useParams<{ id: string }>()
   const navigate = useNavigate()
-  const { teamMembers, updateTeamMember } = useTeam()
+  const { teamMembers, updateTeamMember, toggleTeamMemberStatus } = useTeam()
   const { roles } = useRoles()
   const { success, error } = useToast()
 
@@ -20,6 +20,7 @@ export default function TeamMemberDetail() {
     [teamMembers, member]
   )
   const [showEdit, setShowEdit] = useState(false)
+  const [showConfirmToggle, setShowConfirmToggle] = useState(false)
   const [editForm, setEditForm] = useState({ roles: [] as string[] })
 
   if (!member) {
@@ -48,6 +49,13 @@ export default function TeamMemberDetail() {
     updateTeamMember(member.id, { roles: editForm.roles })
     success('人员角色已更新')
     setShowEdit(false)
+  }
+
+  const handleToggleStatus = () => {
+    const next = member.status === 'active' ? 'disabled' as const : 'active' as const
+    toggleTeamMemberStatus(member.id, next)
+    success(next === 'active' ? '账号已启用' : '账号已关停')
+    setShowConfirmToggle(false)
   }
 
   const roleNames = member.roles.map(code => roles.find(r => r.code === code)?.name || code).join('、')
@@ -80,7 +88,23 @@ export default function TeamMemberDetail() {
         </div>
 
         <div className="space-y-3">
-          <button onClick={openEdit} className="w-full py-3 rounded-xl bg-white border border-gray-200 text-primary-600 font-medium active:bg-gray-50">修改角色权限</button>
+          {!member.roles.includes('super_admin') && (
+            <button onClick={openEdit} className="w-full py-3 rounded-xl bg-white border border-gray-200 text-primary-600 font-medium active:bg-gray-50">修改角色权限</button>
+          )}
+          {!member.roles.includes('super_admin') && (
+            <button
+              onClick={() => {
+                if (member.status === 'active') setShowConfirmToggle(true)
+                else handleToggleStatus()
+              }}
+              className={cn(
+                'w-full py-3 rounded-xl font-medium',
+                member.status === 'active' ? 'bg-red-50 text-red-600 active:bg-red-100' : 'bg-green-50 text-green-600 active:bg-green-100'
+              )}
+            >
+              {member.status === 'active' ? '关停账号' : '启用账号'}
+            </button>
+          )}
         </div>
       </div>
 
@@ -119,6 +143,21 @@ export default function TeamMemberDetail() {
             <button onClick={handleEditSave} className="w-full py-3 rounded-xl bg-primary-600 text-white font-medium active:bg-primary-700">保存</button>
           </div>
         </BottomModal>
+      )}
+
+      {showConfirmToggle && (
+        <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4" onClick={() => setShowConfirmToggle(false)}>
+          <div className="bg-white rounded-2xl w-full max-w-sm p-5" onClick={e => e.stopPropagation()}>
+            <h3 className="text-base font-semibold text-gray-900 mb-2">关停账号</h3>
+            <p className="text-sm text-gray-500 mb-4">
+              关停后该人员将无法登录系统，是否确认关停？
+            </p>
+            <div className="flex gap-3">
+              <button onClick={() => setShowConfirmToggle(false)} className="flex-1 py-2.5 rounded-xl bg-gray-100 text-gray-700 text-sm font-medium active:bg-gray-200">取消</button>
+              <button onClick={handleToggleStatus} className="flex-1 py-2.5 rounded-xl bg-red-600 text-white text-sm font-medium active:bg-red-700">确认关停</button>
+            </div>
+          </div>
+        </div>
       )}
 
     </div>

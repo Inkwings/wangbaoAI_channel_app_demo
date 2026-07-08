@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
+import type { IndustryType } from '@/types'
 import {
   ChevronLeft, Store, Phone, Calendar, Plus, Edit3,
   CreditCard, TrendingUp, Shield, Sparkles, Lock,
@@ -13,18 +14,6 @@ import { cn } from '@/lib/utils'
 import type { FollowUpRecord } from '@/types'
 
 type TabKey = 'basic' | 'settlement' | 'ai' | 'store' | 'follow'
-
-const networkStatusMap: Record<string, string> = {
-  not_started: '未入网',
-  pending: '入网审核中',
-  approved: '已入网',
-  rejected: '入网被驳回',
-}
-
-const authStatusMap: Record<string, { label: string; color: string }> = {
-  verified: { label: '已认证', color: 'text-green-600 bg-green-50' },
-  unverified: { label: '未认证', color: 'text-gray-600 bg-gray-100' },
-}
 
 export default function MerchantDetail() {
   const { id } = useParams<{ id: string }>()
@@ -48,7 +37,7 @@ export default function MerchantDetail() {
   const [followContent, setFollowContent] = useState('')
   const [followResult, setFollowResult] = useState<FollowUpRecord['result']>('pending')
   const [showStoreModal, setShowStoreModal] = useState(false)
-  const [storeForm, setStoreForm] = useState({ name: '', address: '', phone: '', photos: [] as string[] })
+  const [storeForm, setStoreForm] = useState({ name: '', industry: '其他' as IndustryType, businessStart: '09:00', businessEnd: '22:00', address: '', phone: '', photos: [] as string[] })
   const [showAiModal, setShowAiModal] = useState(false)
   const [aiForm, setAiForm] = useState({ period: '3' as string, amount: '299' })
   const [showEditSheet, setShowEditSheet] = useState(false)
@@ -87,15 +76,34 @@ export default function MerchantDetail() {
       error('请输入门店名称')
       return
     }
+    if (!storeForm.industry) {
+      error('请选择所属行业')
+      return
+    }
+    if (!storeForm.businessStart || !storeForm.businessEnd) {
+      error('请选择营业时间')
+      return
+    }
+    if (!storeForm.address.trim()) {
+      error('请输入门店地址')
+      return
+    }
+    if (!storeForm.phone.trim()) {
+      error('请输入门店电话')
+      return
+    }
     addStore(merchant.id, {
       storeName: storeForm.name,
+      storeIndustry: storeForm.industry,
+      businessStart: storeForm.businessStart,
+      businessEnd: storeForm.businessEnd,
       storeAddress: storeForm.address,
-      storePhone: storeForm.phone || merchant.contactPhone,
+      storePhone: storeForm.phone,
       storePhotos: storeForm.photos,
     })
     success('门店新增成功')
     setShowStoreModal(false)
-    setStoreForm({ name: '', address: '', phone: '', photos: [] })
+    setStoreForm({ name: '', industry: '其他', businessStart: '09:00', businessEnd: '22:00', address: '', phone: '', photos: [] })
   }
 
   const handleAddStorePhoto = () => {
@@ -231,27 +239,10 @@ export default function MerchantDetail() {
         {activeTab === 'basic' && (
           <div className="bg-white rounded-2xl p-5 border border-gray-100 space-y-3">
             <InfoRow label="商户名称" value={merchant.name} />
-            <InfoRow label="品牌名称" value={merchant.brandName || '-'} />
-            <InfoRow label="所属行业" value={merchant.industry} />
             <InfoRow label="联系人" value={merchant.contactPerson} />
             <InfoRow label="联系电话" value={merchant.contactPhone} />
             <InfoRow label="创建人员" value={merchant.creatorName || '-'} />
-            <InfoRow label="所在地区" value={`${merchant.province || ''}${merchant.city || ''}${merchant.district || ''}`} />
-            <InfoRow label="详细地址" value={merchant.address || '-'} />
             <InfoRow label="创建时间" value={merchant.createdAt} />
-            <InfoRow label="入网状态" value={networkStatusMap[merchant.networkStatus]} />
-            <div className="flex items-center justify-between py-2 border-b border-gray-50">
-              <span className="text-sm text-gray-500">支付宝认证</span>
-              <span className={cn('text-xs px-2 py-0.5 rounded-full', authStatusMap[merchant.alipayAuthStatus].color)}>
-                {authStatusMap[merchant.alipayAuthStatus].label}
-              </span>
-            </div>
-            <div className="flex items-center justify-between py-2">
-              <span className="text-sm text-gray-500">微信认证</span>
-              <span className={cn('text-xs px-2 py-0.5 rounded-full', authStatusMap[merchant.wechatAuthStatus].color)}>
-                {authStatusMap[merchant.wechatAuthStatus].label}
-              </span>
-            </div>
             {merchant.remark && (
               <div className="pt-2">
                 <div className="text-xs text-gray-500 mb-1">备注</div>
@@ -419,7 +410,35 @@ export default function MerchantDetail() {
                   className="w-full bg-gray-50 rounded-lg px-3 py-2.5 text-sm"
                 />
               </Field>
-              <Field label="门店地址">
+              <Field label="所属行业" required>
+                <select
+                  value={storeForm.industry}
+                  onChange={e => setStoreForm(prev => ({ ...prev, industry: e.target.value as IndustryType }))}
+                  className="w-full bg-gray-50 rounded-lg px-3 py-2.5 text-sm"
+                >
+                  {(['生鲜水果', '便利店', '餐饮小吃', '茶饮烘焙', '服装零售', '美业养生', '其他'] as IndustryType[]).map(i => (
+                    <option key={i} value={i}>{i}</option>
+                  ))}
+                </select>
+              </Field>
+              <Field label="营业时间" required>
+                <div className="flex items-center gap-2">
+                  <input
+                    type="time"
+                    value={storeForm.businessStart}
+                    onChange={e => setStoreForm(prev => ({ ...prev, businessStart: e.target.value }))}
+                    className="flex-1 bg-gray-50 rounded-lg px-3 py-2.5 text-sm"
+                  />
+                  <span className="text-sm text-gray-400">至</span>
+                  <input
+                    type="time"
+                    value={storeForm.businessEnd}
+                    onChange={e => setStoreForm(prev => ({ ...prev, businessEnd: e.target.value }))}
+                    className="flex-1 bg-gray-50 rounded-lg px-3 py-2.5 text-sm"
+                  />
+                </div>
+              </Field>
+              <Field label="门店地址" required>
                 <input
                   value={storeForm.address}
                   onChange={e => setStoreForm(prev => ({ ...prev, address: e.target.value }))}
@@ -427,11 +446,11 @@ export default function MerchantDetail() {
                   className="w-full bg-gray-50 rounded-lg px-3 py-2.5 text-sm"
                 />
               </Field>
-              <Field label="门店电话">
+              <Field label="门店电话" required>
                 <input
                   value={storeForm.phone}
                   onChange={e => setStoreForm(prev => ({ ...prev, phone: e.target.value }))}
-                  placeholder="默认取商户联系电话"
+                  placeholder="请输入门店电话"
                   className="w-full bg-gray-50 rounded-lg px-3 py-2.5 text-sm"
                 />
               </Field>

@@ -84,7 +84,7 @@ export function TeamProvider({ children }: { children: React.ReactNode }) {
     };
     setServiceProviders(prev => [...prev, newProvider]);
     return newProvider;
-  }, [currentProviderId, currentProviderLevel]);
+  }, [currentProviderId, currentProviderLevel, serviceProviders]);
 
   const getServiceProviderById = useCallback((id: string) => {
     return serviceProviders.find(p => p.id === id) || null;

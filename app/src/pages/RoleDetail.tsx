@@ -24,6 +24,9 @@ export default function RoleDetail() {
   // ---- permission lists ----
   const functionPerms = useMemo(() => mockPermissions.filter(p => p.type === 'function'), [])
 
+  /** v1.0 Demo 暂不支持的功能权限码（预留） */
+  const UNAVAILABLE_PERMS = new Set<string>([])
+
   const functionGrouped = useMemo(() => {
     const map = new Map<string, typeof functionPerms>()
     functionPerms.forEach(p => {
@@ -248,7 +251,7 @@ export default function RoleDetail() {
               <div>
                 <div className="text-sm font-medium text-gray-700 mb-2">
                   页面与操作权限
-                  {isEditing && <span className="text-xs text-gray-400 ml-2">{functionSelected.length}/35 项</span>}
+                  {isEditing && <span className="text-xs text-gray-400 ml-2">{functionSelected.length}/36 项</span>}
                   {!isEditing && <span className="text-xs text-gray-400 ml-2">{functionSelected.length} 项</span>}
                 </div>
                 <div className="space-y-2">
@@ -276,7 +279,10 @@ export default function RoleDetail() {
                             <div className="p-2 space-y-1">
                               {perms.map(p => (
                                 <button key={p.id} onClick={() => toggleFunction(p.code)} className="w-full flex items-center justify-between px-2 py-2 rounded-lg active:bg-gray-50">
-                                  <span className="text-sm text-gray-700">{p.name}</span>
+                                  <span className="text-sm text-gray-700">
+                                    {p.name}
+                                    {UNAVAILABLE_PERMS.has(p.code) && <span className="ml-1.5 text-[10px] text-amber-500 font-normal">暂不支持</span>}
+                                  </span>
                                   <span className={cn('w-5 h-5 rounded border flex items-center justify-center flex-shrink-0', functionSelected.includes(p.code) ? 'bg-primary-600 border-primary-600 text-white' : 'border-gray-300 bg-white')}>
                                     {functionSelected.includes(p.code) && <Check className="w-3 h-3" />}
                                   </span>
@@ -303,7 +309,10 @@ export default function RoleDetail() {
                           <div className="p-2 space-y-0.5">
                             {perms.map(p => (
                               <div key={p.id} className="flex items-center justify-between px-2 py-1.5">
-                                <span className="text-sm text-gray-700">{p.name}</span>
+                                <span className="text-sm text-gray-700">
+                                  {p.name}
+                                  {UNAVAILABLE_PERMS.has(p.code) && <span className="ml-1.5 text-[10px] text-amber-500 font-normal">暂不支持</span>}
+                                </span>
                                 <span className={cn('w-4 h-4 rounded-full', functionSelected.includes(p.code) ? 'bg-green-500' : 'bg-gray-300')} />
                               </div>
                             ))}

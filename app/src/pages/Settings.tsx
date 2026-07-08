@@ -319,7 +319,7 @@ export default function Settings() {
 
       {/* 修改手机号 — 确认页 */}
       {modal === 'phone' && phoneStep === 'confirm' && (
-        <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4" onClick={closePhoneModal}>
+        <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4" onClick={() => { setPhoneStep('input'); setPendingNewPhone(''); setIsNewPhoneRegistered(false) }}>
           <div className="bg-white rounded-2xl w-full max-w-sm p-5" onClick={e => e.stopPropagation()}>
             <h3 className="text-base font-semibold text-gray-900 mb-2">确认修改手机号</h3>
             <div className="flex items-center justify-center gap-3 py-3 mb-3">
@@ -339,7 +339,7 @@ export default function Settings() {
             <p className="text-xs text-gray-500 mb-4">修改成功后您将被强制退出登录，请使用新手机号重新登录。</p>
             <div className="flex gap-3">
               <button
-                onClick={closePhoneModal}
+                onClick={() => { setPhoneStep('input'); setPendingNewPhone(''); setIsNewPhoneRegistered(false) }}
                 className="flex-1 py-3 rounded-xl bg-gray-100 text-gray-700 font-medium active:bg-gray-200"
               >
                 取消

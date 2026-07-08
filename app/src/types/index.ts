@@ -122,6 +122,7 @@ export type StoreStatus = 'operating' | 'suspended';
 export interface Store {
   id: string;
   name: string;
+  industry: IndustryType;
   address: string;
   phone: string;
   photos: string[];
@@ -185,6 +186,9 @@ export interface MerchantCreateForm {
 // 新增门店弹窗表单字段
 export interface StoreCreateForm {
   storeName: string;
+  storeIndustry: IndustryType;
+  businessStart: string;
+  businessEnd: string;
   storeAddress: string;
   storePhone: string;
   storePhotos: string[];
@@ -443,34 +447,6 @@ export interface EarningOverview {
   transactionCommission: number; // 交易分佣
   aiSubscriptionCommission: number; // AI 订阅分佣
   hardwareIncentive: number; // 硬件激励
-}
-
-// ==================== 我的模块 ====================
-
-// 登录审计日志（服务端持久化的完整字段）
-// 前端 OperationLog 中的 login 类型使用同一格式
-export interface LoginLog {
-  id: string;
-  // 操作人
-  userId: string;
-  userName: string;
-  phone: string;
-  serviceProviderId: string;   // 所属服务商
-  // 登录方式
-  loginMethod: 'password' | 'sms';
-  // 设备/网络
-  ip: string;
-  device: string;
-  location: string;
-  // 结果
-  result: 'success' | 'fail';
-  failReason?: string;          // 失败原因（仅 fail 时）
-  // 会话
-  sessionId: string;            // 登录会话 ID，用于关联该次登录期间的所有操作
-  // 协议
-  agreementVersion?: string;    // 本次登录同意的协议版本号
-  // 时间
-  createdAt: string;
 }
 
 // ==================== 统一操作日志 ====================

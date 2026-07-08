@@ -58,85 +58,257 @@ export const mockTeamMembers: TeamMember[] = [
 
 // ==================== 下级服务商 ====================
 export const mockSubProviders: ServiceProvider[] = [
-  { id: 'sp-009', name: '深圳南山服务商', level: 2, parentId: 'sp-001', contactPerson: '李明', contactPhone: '13800002001', superAdminPassword: 'admin123', accountExpiredAt: '2027-12-31', email: 'admin@ns.com', province: '广东省', city: '深圳市', district: '南山区', relatedFubeiAgentId: 'FB-002', relatedFubeiAgentName: '付呗深圳分公司', remark: '', status: 'active', deviceCount: 120, merchantCount: 86, createdAt: '2026-02-01' },
-  { id: 'sp-010', name: '广州越秀服务商', level: 2, parentId: 'sp-001', contactPerson: '王芳', contactPhone: '13800002002', superAdminPassword: 'admin123', accountExpiredAt: '2027-12-31', email: 'admin@yx.com', province: '广东省', city: '广州市', district: '越秀区', relatedFubeiAgentId: 'FB-003', relatedFubeiAgentName: '付呗广州分公司', remark: '', status: 'auditing', deviceCount: 0, merchantCount: 0, createdAt: '2026-02-15' },
-  { id: 'sp-011', name: '东莞南城服务商', level: 3, parentId: 'sp-009', contactPerson: '赵强', contactPhone: '13800002003', superAdminPassword: 'admin123', accountExpiredAt: '2027-12-31', email: 'admin@dg.com', province: '广东省', city: '东莞市', district: '南城区', relatedFubeiAgentId: 'FB-004', relatedFubeiAgentName: '付呗东莞服务商', remark: '', status: 'pending_sign', deviceCount: 0, merchantCount: 0, createdAt: '2026-03-01' },
-  { id: 'sp-012', name: '惠州惠城服务商', level: 3, parentId: 'sp-009', contactPerson: '陈静', contactPhone: '13800002004', superAdminPassword: 'admin123', accountExpiredAt: '2027-12-31', email: 'admin@hz.com', province: '广东省', city: '惠州市', district: '惠城区', relatedFubeiAgentId: 'FB-005', relatedFubeiAgentName: '付呗惠州服务商', remark: '', status: 'inactive', deviceCount: 0, merchantCount: 0, createdAt: '2026-03-10' },
+  { id: 'sp-013', name: '深圳南山服务商', level: 2, parentId: 'sp-001', contactPerson: '李明', contactPhone: '13800002001', superAdminPassword: 'admin123', accountExpiredAt: '2027-12-31', email: 'admin@ns.com', province: '广东省', city: '深圳市', district: '南山区', relatedFubeiAgentId: 'FB-002', relatedFubeiAgentName: '付呗深圳分公司', remark: '', status: 'active', deviceCount: 120, merchantCount: 86, createdAt: '2026-02-01' },
+  { id: 'sp-014', name: '广州越秀服务商', level: 2, parentId: 'sp-001', contactPerson: '王芳', contactPhone: '13800002002', superAdminPassword: 'admin123', accountExpiredAt: '2027-12-31', email: 'admin@yx.com', province: '广东省', city: '广州市', district: '越秀区', relatedFubeiAgentId: 'FB-003', relatedFubeiAgentName: '付呗广州分公司', remark: '', status: 'auditing', deviceCount: 0, merchantCount: 0, createdAt: '2026-02-15' },
+  { id: 'sp-015', name: '东莞南城服务商', level: 3, parentId: 'sp-013', contactPerson: '赵强', contactPhone: '13800002003', superAdminPassword: 'admin123', accountExpiredAt: '2027-12-31', email: 'admin@dg.com', province: '广东省', city: '东莞市', district: '南城区', relatedFubeiAgentId: 'FB-004', relatedFubeiAgentName: '付呗东莞服务商', remark: '', status: 'pending_sign', deviceCount: 0, merchantCount: 0, createdAt: '2026-03-01' },
+  { id: 'sp-016', name: '惠州惠城服务商', level: 3, parentId: 'sp-013', contactPerson: '陈静', contactPhone: '13800002004', superAdminPassword: 'admin123', accountExpiredAt: '2027-12-31', email: 'admin@hz.com', province: '广东省', city: '惠州市', district: '惠城区', relatedFubeiAgentId: 'FB-005', relatedFubeiAgentName: '付呗惠州服务商', remark: '', status: 'inactive', deviceCount: 0, merchantCount: 0, createdAt: '2026-03-10' },
 ];
 
 // ==================== 设备 ====================
 export const mockDevices: Device[] = [
-  { id: 'dev-001', sn: 'XZ20260601001', model: 'XZ-001S', firmwareVersion: 'v1.2.3', isActivated: true, isBound: true, onlineStatus: 'online', merchantId: 'M-20260115-00001', merchantName: '鲜果汇水果店', storeId: 's-001', boundAt: '2026-06-01', lastOnlineAt: '2026-06-26 22:30', serviceProviderId: 'sp-001', createdAt: '2026-05-20', dailyVoiceCount: 128, qrScanCount: 45 },
-  { id: 'dev-002', sn: 'XZ20260601002', model: 'XZ-001', firmwareVersion: 'v1.2.3', isActivated: true, isBound: true, onlineStatus: 'online', merchantId: 'M-20260115-00002', merchantName: '每日鲜生鲜超市', storeId: 's-002', boundAt: '2026-06-02', lastOnlineAt: '2026-06-26 22:28', serviceProviderId: 'sp-001', createdAt: '2026-05-20', dailyVoiceCount: 256, qrScanCount: 112 },
-  { id: 'dev-003', sn: 'XZ20260601003', model: 'XZ-001S', firmwareVersion: 'v1.2.2', isActivated: true, isBound: true, onlineStatus: 'offline', merchantId: 'M-20260115-00003', merchantName: '美味源小吃店', storeId: 's-003', boundAt: '2026-06-03', lastOnlineAt: '2026-06-25 18:00', serviceProviderId: 'sp-001', createdAt: '2026-05-21', dailyVoiceCount: 0, qrScanCount: 0 },
-  { id: 'dev-004', sn: 'XZ20260601004', model: 'XZ-001', firmwareVersion: 'v1.2.3', isActivated: true, isBound: true, onlineStatus: 'online', merchantId: 'M-20260115-00004', merchantName: '茶语时光烘焙坊', storeId: 's-004', boundAt: '2026-06-04', lastOnlineAt: '2026-06-26 22:15', serviceProviderId: 'sp-001', createdAt: '2026-05-21', dailyVoiceCount: 89, qrScanCount: 23 },
-  { id: 'dev-005', sn: 'XZ20260601005', model: 'XZ-001S', firmwareVersion: 'v1.2.3', isActivated: true, isBound: true, onlineStatus: 'online', merchantId: 'M-20260115-00005', merchantName: '优品便利店', storeId: 's-005', boundAt: '2026-06-05', lastOnlineAt: '2026-06-24 09:00', serviceProviderId: 'sp-001', createdAt: '2026-05-22', dailyVoiceCount: 12, qrScanCount: 8 },
-  { id: 'dev-006', sn: 'XZ20260601006', model: 'XZ-001', firmwareVersion: 'v1.2.3', isActivated: true, isBound: true, onlineStatus: 'online', merchantId: 'M-20260115-00006', merchantName: '四季鲜果园', storeId: 's-006', boundAt: '2026-06-08', lastOnlineAt: '2026-06-26 22:20', serviceProviderId: 'sp-001', createdAt: '2026-05-25', dailyVoiceCount: 167, qrScanCount: 67 },
-  { id: 'dev-007', sn: 'XZ20260601007', model: 'XZ-001S', firmwareVersion: 'v1.2.3', isActivated: true, isBound: true, onlineStatus: 'online', merchantId: 'M-20260115-00007', merchantName: '老味道快餐店', storeId: 's-007', boundAt: '2026-06-10', lastOnlineAt: '2026-06-26 22:10', serviceProviderId: 'sp-001', createdAt: '2026-05-28', dailyVoiceCount: 203, qrScanCount: 89 },
+  { id: 'dev-001', sn: 'XZ20260601001', model: 'XZ-001S', firmwareVersion: 'v1.2.3', isActivated: true, isBound: true, onlineStatus: 'online', merchantId: 'M-20260115-00001', merchantName: '鲜果汇水果店', storeId: 's-0101', boundAt: '2026-06-01', lastOnlineAt: '2026-06-26 22:30', serviceProviderId: 'sp-001', createdAt: '2026-05-20', dailyVoiceCount: 128, qrScanCount: 45 },
+  { id: 'dev-002', sn: 'XZ20260601002', model: 'XZ-001', firmwareVersion: 'v1.2.3', isActivated: true, isBound: true, onlineStatus: 'online', merchantId: 'M-20260115-00002', merchantName: '每日鲜生鲜超市', storeId: 's-0102', boundAt: '2026-06-02', lastOnlineAt: '2026-06-26 22:28', serviceProviderId: 'sp-001', createdAt: '2026-05-20', dailyVoiceCount: 256, qrScanCount: 112 },
+  { id: 'dev-003', sn: 'XZ20260601003', model: 'XZ-001S', firmwareVersion: 'v1.2.2', isActivated: true, isBound: true, onlineStatus: 'offline', merchantId: 'M-20260201-00001', merchantName: '美味源小吃店', storeId: 's-0103', boundAt: '2026-06-03', lastOnlineAt: '2026-06-25 18:00', serviceProviderId: 'sp-001', createdAt: '2026-05-21', dailyVoiceCount: 0, qrScanCount: 0 },
+  { id: 'dev-004', sn: 'XZ20260601004', model: 'XZ-001', firmwareVersion: 'v1.2.3', isActivated: true, isBound: true, onlineStatus: 'online', merchantId: 'M-20260301-00001', merchantName: '茶语时光烘焙坊', storeId: 's-0301', boundAt: '2026-06-04', lastOnlineAt: '2026-06-26 22:15', serviceProviderId: 'sp-001', createdAt: '2026-05-21', dailyVoiceCount: 89, qrScanCount: 23 },
+  { id: 'dev-005', sn: 'XZ20260601005', model: 'XZ-001S', firmwareVersion: 'v1.2.3', isActivated: true, isBound: true, onlineStatus: 'online', merchantId: 'M-20260401-00001', merchantName: '乐享便利店', storeId: 's-0302', boundAt: '2026-06-05', lastOnlineAt: '2026-06-24 09:00', serviceProviderId: 'sp-001', createdAt: '2026-05-22', dailyVoiceCount: 12, qrScanCount: 8 },
+  { id: 'dev-006', sn: 'XZ20260601006', model: 'XZ-001', firmwareVersion: 'v1.2.3', isActivated: true, isBound: true, onlineStatus: 'online', merchantId: 'M-20260415-00001', merchantName: '风味烧烤城', storeId: 's-0601', boundAt: '2026-06-08', lastOnlineAt: '2026-06-26 22:20', serviceProviderId: 'sp-001', createdAt: '2026-05-25', dailyVoiceCount: 167, qrScanCount: 67 },
+  { id: 'dev-007', sn: 'XZ20260601007', model: 'XZ-001S', firmwareVersion: 'v1.2.3', isActivated: true, isBound: true, onlineStatus: 'online', merchantId: 'M-20260501-00001', merchantName: '好味来砂锅粥', storeId: 's-0303', boundAt: '2026-06-10', lastOnlineAt: '2026-06-26 22:10', serviceProviderId: 'sp-001', createdAt: '2026-05-28', dailyVoiceCount: 203, qrScanCount: 89 },
   { id: 'dev-008', sn: 'XZ20260601008', model: 'XZ-001', firmwareVersion: 'v1.2.2', isActivated: false, isBound: false, onlineStatus: null, merchantId: null, merchantName: null, storeId: null, boundAt: null, lastOnlineAt: null, serviceProviderId: 'sp-001', createdAt: '2026-06-01', dailyVoiceCount: 0, qrScanCount: 0 },
   { id: 'dev-009', sn: 'XZ20260601009', model: 'XZ-001', firmwareVersion: 'v1.2.2', isActivated: false, isBound: false, onlineStatus: null, merchantId: null, merchantName: null, storeId: null, boundAt: null, lastOnlineAt: null, serviceProviderId: 'sp-001', createdAt: '2026-06-01', dailyVoiceCount: 0, qrScanCount: 0 },
-  { id: 'dev-010', sn: 'XZ20260601010', model: 'XZ-001S', firmwareVersion: 'v1.2.3', isActivated: true, isBound: true, onlineStatus: 'online', merchantId: 'M-20260115-00008', merchantName: '乐享茶饮店', storeId: 's-008', boundAt: '2026-06-12', lastOnlineAt: '2026-06-26 22:05', serviceProviderId: 'sp-001', createdAt: '2026-06-02', dailyVoiceCount: 145, qrScanCount: 56 },
-  { id: 'dev-011', sn: 'XZ20260601011', model: 'XZ-001', firmwareVersion: 'v1.2.3', isActivated: true, isBound: true, onlineStatus: 'offline', merchantId: 'M-20260115-00009', merchantName: '新潮服装店', storeId: 's-009', boundAt: '2026-06-15', lastOnlineAt: '2026-06-24 20:00', serviceProviderId: 'sp-001', createdAt: '2026-06-05', dailyVoiceCount: 0, qrScanCount: 12 },
-  { id: 'dev-012', sn: 'XZ20260601012', model: 'XZ-001S', firmwareVersion: 'v1.2.3', isActivated: true, isBound: true, onlineStatus: 'online', merchantId: 'M-20260115-00010', merchantName: '美佳美容养生馆', storeId: 's-010', boundAt: '2026-06-18', lastOnlineAt: '2026-06-26 21:50', serviceProviderId: 'sp-001', createdAt: '2026-06-08', dailyVoiceCount: 76, qrScanCount: 34 },
+  { id: 'dev-010', sn: 'XZ20260601010', model: 'XZ-001S', firmwareVersion: 'v1.2.3', isActivated: true, isBound: true, onlineStatus: 'online', merchantId: 'M-20260315-00001', merchantName: '丽人美发沙龙', storeId: 's-0401', boundAt: '2026-06-12', lastOnlineAt: '2026-06-26 22:05', serviceProviderId: 'sp-001', createdAt: '2026-06-02', dailyVoiceCount: 145, qrScanCount: 56 },
+  { id: 'dev-011', sn: 'XZ20260601011', model: 'XZ-001', firmwareVersion: 'v1.2.3', isActivated: true, isBound: true, onlineStatus: 'offline', merchantId: 'M-20260601-00001', merchantName: '潮人服装店', storeId: 's-0402', boundAt: '2026-06-15', lastOnlineAt: '2026-06-24 20:00', serviceProviderId: 'sp-001', createdAt: '2026-06-05', dailyVoiceCount: 0, qrScanCount: 12 },
+  { id: 'dev-012', sn: 'XZ20260601012', model: 'XZ-001S', firmwareVersion: 'v1.2.3', isActivated: true, isBound: true, onlineStatus: 'online', merchantId: 'M-20260515-00001', merchantName: '智慧咖啡馆', storeId: 's-0801', boundAt: '2026-06-18', lastOnlineAt: '2026-06-26 21:50', serviceProviderId: 'sp-001', createdAt: '2026-06-08', dailyVoiceCount: 76, qrScanCount: 34 },
   // ====== 今日/本月新增激活设备（作业概览演示用） ======
-  { id: 'dev-013', sn: 'XZ20260705001', model: 'XZ-001S', firmwareVersion: 'v2.0.0', isActivated: true, isBound: true, onlineStatus: 'online', merchantId: 'M-20260705-00001', merchantName: '鲜果汇南山分店', storeId: 's-015', boundAt: '2026-07-05', lastOnlineAt: '2026-07-05 16:30', serviceProviderId: 'sp-001', createdAt: '2026-07-01', dailyVoiceCount: 88, qrScanCount: 32 },
-  { id: 'dev-014', sn: 'XZ20260705002', model: 'XZ-001', firmwareVersion: 'v2.0.0', isActivated: true, isBound: true, onlineStatus: 'online', merchantId: 'M-20260705-00002', merchantName: '老街烧烤店', storeId: 's-016', boundAt: '2026-07-05', lastOnlineAt: '2026-07-05 17:00', serviceProviderId: 'sp-001', createdAt: '2026-07-01', dailyVoiceCount: 45, qrScanCount: 15 },
-  { id: 'dev-015', sn: 'XZ20260702001', model: 'XZ-001S', firmwareVersion: 'v2.0.0', isActivated: true, isBound: true, onlineStatus: 'online', merchantId: 'M-20260701-00001', merchantName: '鲜美来海鲜餐厅', storeId: 's-018', boundAt: '2026-07-02', lastOnlineAt: '2026-07-05 15:45', serviceProviderId: 'sp-001', createdAt: '2026-07-01', dailyVoiceCount: 178, qrScanCount: 66 },
-  { id: 'dev-016', sn: 'XZ20260704001', model: 'XZ-001', firmwareVersion: 'v2.0.0', isActivated: true, isBound: true, onlineStatus: 'online', merchantId: 'M-20260703-00001', merchantName: '悦读时光书店', storeId: 's-019', boundAt: '2026-07-04', lastOnlineAt: '2026-07-05 14:20', serviceProviderId: 'sp-001', createdAt: '2026-07-02', dailyVoiceCount: 33, qrScanCount: 10 },
-  { id: 'dev-017', sn: 'XZ20260705003', model: 'XZ-001S', firmwareVersion: 'v2.0.0', isActivated: true, isBound: true, onlineStatus: 'online', merchantId: 'M-20260705-00004', merchantName: '南山数码港', storeId: 's-020', boundAt: '2026-07-05', lastOnlineAt: '2026-07-05 16:00', serviceProviderId: 'sp-002', createdAt: '2026-07-02', dailyVoiceCount: 40, qrScanCount: 18 },
-  // ====== 补充 tm-001 演示设备数据 ======
-  { id: 'dev-018', sn: 'XZ20260705004', model: 'XZ-001S', firmwareVersion: 'v2.0.0', isActivated: true, isBound: true, onlineStatus: 'online', merchantId: 'M-20260705-00005', merchantName: '粤港茶餐厅', storeId: 's-022', boundAt: '2026-07-05', lastOnlineAt: '2026-07-05 17:30', serviceProviderId: 'sp-001', createdAt: '2026-07-03', dailyVoiceCount: 210, qrScanCount: 88 },
-  { id: 'dev-019', sn: 'XZ20260705005', model: 'XZ-001S', firmwareVersion: 'v2.0.0', isActivated: true, isBound: true, onlineStatus: 'online', merchantId: 'M-20260705-00006', merchantName: '阳光健身俱乐部', storeId: 's-023', boundAt: '2026-07-05', lastOnlineAt: '2026-07-05 18:00', serviceProviderId: 'sp-001', createdAt: '2026-07-03', dailyVoiceCount: 95, qrScanCount: 40 },
-  { id: 'dev-020', sn: 'XZ20260702002', model: 'XZ-001', firmwareVersion: 'v2.0.0', isActivated: true, isBound: true, onlineStatus: 'online', merchantId: 'M-20260702-00001', merchantName: '永利商行', storeId: 's-024', boundAt: '2026-07-03', lastOnlineAt: '2026-07-05 15:30', serviceProviderId: 'sp-001', createdAt: '2026-07-02', dailyVoiceCount: 72, qrScanCount: 28 },
+  { id: 'dev-013', sn: 'XZ20260705001', model: 'XZ-001S', firmwareVersion: 'v2.0.0', isActivated: true, isBound: true, onlineStatus: 'online', merchantId: 'M-20260701-00001', merchantName: '鲜果汇龙华分店', storeId: 's-0602', boundAt: '2026-07-05', lastOnlineAt: '2026-07-05 16:30', serviceProviderId: 'sp-001', createdAt: '2026-07-01', dailyVoiceCount: 88, qrScanCount: 32 },
+  { id: 'dev-014', sn: 'XZ20260705002', model: 'XZ-001', firmwareVersion: 'v2.0.0', isActivated: true, isBound: true, onlineStatus: 'online', merchantId: 'M-20260415-00001', merchantName: '风味烧烤城', storeId: 's-0601', boundAt: '2026-07-05', lastOnlineAt: '2026-07-05 17:00', serviceProviderId: 'sp-001', createdAt: '2026-07-01', dailyVoiceCount: 45, qrScanCount: 15 },
+  { id: 'dev-015', sn: 'XZ20260702001', model: 'XZ-001S', firmwareVersion: 'v2.0.0', isActivated: true, isBound: true, onlineStatus: 'online', merchantId: 'M-20260501-00001', merchantName: '好味来砂锅粥', storeId: 's-0303', boundAt: '2026-07-02', lastOnlineAt: '2026-07-05 15:45', serviceProviderId: 'sp-001', createdAt: '2026-07-01', dailyVoiceCount: 178, qrScanCount: 66 },
+  { id: 'dev-016', sn: 'XZ20260704001', model: 'XZ-001', firmwareVersion: 'v2.0.0', isActivated: true, isBound: true, onlineStatus: 'online', merchantId: 'M-20260615-00001', merchantName: '悦读时光书吧', storeId: 's-0802', boundAt: '2026-07-04', lastOnlineAt: '2026-07-05 14:20', serviceProviderId: 'sp-001', createdAt: '2026-07-02', dailyVoiceCount: 33, qrScanCount: 10 },
+  { id: 'dev-017', sn: 'XZ20260705003', model: 'XZ-001S', firmwareVersion: 'v2.0.0', isActivated: true, isBound: true, onlineStatus: 'online', merchantId: 'M-20260401-00001', merchantName: '乐享便利店', storeId: 's-0302', boundAt: '2026-07-05', lastOnlineAt: '2026-07-05 16:00', serviceProviderId: 'sp-001', createdAt: '2026-07-02', dailyVoiceCount: 40, qrScanCount: 18 },
+  // ====== 补充演示设备数据 ======
+  { id: 'dev-018', sn: 'XZ20260705004', model: 'XZ-001S', firmwareVersion: 'v2.0.0', isActivated: true, isBound: true, onlineStatus: 'online', merchantId: 'M-20260601-00001', merchantName: '潮人服装店', storeId: 's-0402', boundAt: '2026-07-05', lastOnlineAt: '2026-07-05 17:30', serviceProviderId: 'sp-001', createdAt: '2026-07-03', dailyVoiceCount: 210, qrScanCount: 88 },
+  { id: 'dev-019', sn: 'XZ20260705005', model: 'XZ-001S', firmwareVersion: 'v2.0.0', isActivated: true, isBound: true, onlineStatus: 'online', merchantId: 'M-20260315-00001', merchantName: '丽人美发沙龙', storeId: 's-0401', boundAt: '2026-07-05', lastOnlineAt: '2026-07-05 18:00', serviceProviderId: 'sp-001', createdAt: '2026-07-03', dailyVoiceCount: 95, qrScanCount: 40 },
+  { id: 'dev-020', sn: 'XZ20260702002', model: 'XZ-001', firmwareVersion: 'v2.0.0', isActivated: true, isBound: true, onlineStatus: 'online', merchantId: 'M-20260415-00001', merchantName: '风味烧烤城', storeId: 's-0601', boundAt: '2026-07-03', lastOnlineAt: '2026-07-05 15:30', serviceProviderId: 'sp-001', createdAt: '2026-07-02', dailyVoiceCount: 72, qrScanCount: 28 },
 ];
 
 // ==================== 商户 ====================
 export const mockStoresByMerchant: Record<string, Store[]> = {
   'M-20260115-00001': [
-    { id: 's-001', name: '鲜果汇水果店（南山店）', address: '深圳市南山区科技路88号', phone: '13900001001', photos: [], merchantId: 'M-20260115-00001', status: 'operating', createdAt: '2026-05-15', deviceIds: ['dev-001'], dailyVoiceCount: 128, qrScanCount: 45 },
+    { id: 's-001', name: '鲜果汇水果店（南山店）', industry: '生鲜水果', address: '深圳市南山区科技路88号', phone: '13900001001', photos: [], merchantId: 'M-20260115-00001', status: 'operating', createdAt: '2026-05-15', deviceIds: ['dev-001'], dailyVoiceCount: 128, qrScanCount: 45 },
   ],
   'M-20260115-00002': [
-    { id: 's-002', name: '每日鲜生鲜超市', address: '深圳市福田区华强北路20号', phone: '13900001002', photos: [], merchantId: 'M-20260115-00002', status: 'operating', createdAt: '2026-05-18', deviceIds: ['dev-002'], dailyVoiceCount: 256, qrScanCount: 112 },
+    { id: 's-002', name: '每日鲜生鲜超市', industry: '其他', address: '深圳市福田区华强北路20号', phone: '13900001002', photos: [], merchantId: 'M-20260115-00002', status: 'operating', createdAt: '2026-05-18', deviceIds: ['dev-002'], dailyVoiceCount: 256, qrScanCount: 112 },
   ],
   'M-20260115-00003': [
-    { id: 's-003', name: '美味源小吃店', address: '深圳市龙华区民治路55号', phone: '13900001003', photos: [], merchantId: 'M-20260115-00003', status: 'operating', createdAt: '2026-05-20', deviceIds: ['dev-003'], dailyVoiceCount: 0, qrScanCount: 0 },
+    { id: 's-003', name: '美味源小吃店', industry: '餐饮小吃', address: '深圳市龙华区民治路55号', phone: '13900001003', photos: [], merchantId: 'M-20260115-00003', status: 'operating', createdAt: '2026-05-20', deviceIds: ['dev-003'], dailyVoiceCount: 0, qrScanCount: 0 },
   ],
   'M-20260115-00004': [
-    { id: 's-004', name: '茶语时光烘焙坊', address: '深圳市南山区海岸城3楼', phone: '13900001004', photos: [], merchantId: 'M-20260115-00004', status: 'operating', createdAt: '2026-05-22', deviceIds: ['dev-004'], dailyVoiceCount: 89, qrScanCount: 23 },
+    { id: 's-004', name: '茶语时光烘焙坊', industry: '茶饮烘焙', address: '深圳市南山区海岸城3楼', phone: '13900001004', photos: [], merchantId: 'M-20260115-00004', status: 'operating', createdAt: '2026-05-22', deviceIds: ['dev-004'], dailyVoiceCount: 89, qrScanCount: 23 },
   ],
   'M-20260115-00005': [
-    { id: 's-005', name: '优品便利店', address: '深圳市宝安区新安路12号', phone: '13900001005', photos: [], merchantId: 'M-20260115-00005', status: 'operating', createdAt: '2026-05-25', deviceIds: ['dev-005'], dailyVoiceCount: 12, qrScanCount: 8 },
+    { id: 's-005', name: '优品便利店', industry: '便利店', address: '深圳市宝安区新安路12号', phone: '13900001005', photos: [], merchantId: 'M-20260115-00005', status: 'operating', createdAt: '2026-05-25', deviceIds: ['dev-005'], dailyVoiceCount: 12, qrScanCount: 8 },
   ],
   'M-20260115-00006': [
-    { id: 's-006', name: '四季鲜果园', address: '深圳市龙岗区龙城路76号', phone: '13900001006', photos: [], merchantId: 'M-20260115-00006', status: 'operating', createdAt: '2026-06-01', deviceIds: ['dev-006'], dailyVoiceCount: 167, qrScanCount: 67 },
+    { id: 's-006', name: '四季鲜果园', industry: '生鲜水果', address: '深圳市龙岗区龙城路76号', phone: '13900001006', photos: [], merchantId: 'M-20260115-00006', status: 'operating', createdAt: '2026-06-01', deviceIds: ['dev-006'], dailyVoiceCount: 167, qrScanCount: 67 },
   ],
   'M-20260115-00007': [
-    { id: 's-007', name: '老味道快餐店', address: '深圳市罗湖区东门路33号', phone: '13900001007', photos: [], merchantId: 'M-20260115-00007', status: 'operating', createdAt: '2026-06-03', deviceIds: ['dev-007'], dailyVoiceCount: 203, qrScanCount: 89 },
+    { id: 's-007', name: '老味道快餐店', industry: '餐饮小吃', address: '深圳市罗湖区东门路33号', phone: '13900001007', photos: [], merchantId: 'M-20260115-00007', status: 'operating', createdAt: '2026-06-03', deviceIds: ['dev-007'], dailyVoiceCount: 203, qrScanCount: 89 },
   ],
   'M-20260115-00008': [
-    { id: 's-008', name: '乐享茶饮店', address: '深圳市南山区学府路44号', phone: '13900001008', photos: [], merchantId: 'M-20260115-00008', status: 'operating', createdAt: '2026-06-05', deviceIds: ['dev-010'], dailyVoiceCount: 145, qrScanCount: 56 },
+    { id: 's-008', name: '乐享茶饮店', industry: '茶饮烘焙', address: '深圳市南山区学府路44号', phone: '13900001008', photos: [], merchantId: 'M-20260115-00008', status: 'operating', createdAt: '2026-06-05', deviceIds: ['dev-010'], dailyVoiceCount: 145, qrScanCount: 56 },
   ],
   'M-20260115-00009': [
-    { id: 's-009', name: '新潮服装店', address: '深圳市福田区华强南路60号', phone: '13900001009', photos: [], merchantId: 'M-20260115-00009', status: 'operating', createdAt: '2026-06-08', deviceIds: ['dev-011'], dailyVoiceCount: 0, qrScanCount: 12 },
+    { id: 's-009', name: '新潮服装店', industry: '服装零售', address: '深圳市福田区华强南路60号', phone: '13900001009', photos: [], merchantId: 'M-20260115-00009', status: 'operating', createdAt: '2026-06-08', deviceIds: ['dev-011'], dailyVoiceCount: 0, qrScanCount: 12 },
   ],
   'M-20260115-00010': [
-    { id: 's-010', name: '美佳美容养生馆', address: '深圳市南山区后海路15号', phone: '13900001010', photos: [], merchantId: 'M-20260115-00010', status: 'operating', createdAt: '2026-06-10', deviceIds: ['dev-012'], dailyVoiceCount: 76, qrScanCount: 34 },
+    { id: 's-010', name: '美佳美容养生馆', industry: '美业养生', address: '深圳市南山区后海路15号', phone: '13900001010', photos: [], merchantId: 'M-20260115-00010', status: 'operating', createdAt: '2026-06-10', deviceIds: ['dev-012'], dailyVoiceCount: 76, qrScanCount: 34 },
   ],
   'M-20260115-00011': [
-    { id: 's-011', name: '兴旺生鲜批发', address: '深圳市宝安区西乡街道', phone: '13900001011', photos: [], merchantId: 'M-20260115-00011', status: 'suspended', createdAt: '2026-06-20', deviceIds: [], dailyVoiceCount: 0, qrScanCount: 0 },
+    { id: 's-011', name: '兴旺生鲜批发', industry: '其他', address: '深圳市宝安区西乡街道', phone: '13900001011', photos: [], merchantId: 'M-20260115-00011', status: 'suspended', createdAt: '2026-06-20', deviceIds: [], dailyVoiceCount: 0, qrScanCount: 0 },
   ],
   'M-20260120-00001': [
-    { id: 's-012', name: '精品便利店（福田店）', address: '深圳市福田区福华路88号', phone: '13900001012', photos: [], merchantId: 'M-20260120-00001', status: 'suspended', createdAt: '2026-05-10', deviceIds: [], dailyVoiceCount: 0, qrScanCount: 0 },
+    { id: 's-012', name: '精品便利店（福田店）', industry: '便利店', address: '深圳市福田区福华路88号', phone: '13900001012', photos: [], merchantId: 'M-20260120-00001', status: 'suspended', createdAt: '2026-05-10', deviceIds: [], dailyVoiceCount: 0, qrScanCount: 0 },
   ],
 };
 
 export const mockMerchants: Merchant[] = [
-  // sp-002（L2 下级服务商）的商户，用于跨级数据权限演示
-  // ====== 今日/本月新增商户（作业概览演示用） ======
-  // 今天新增 — sp-001
-  // 本月（非今天）新增 — sp-001
-  // 今天新增 — sp-002（下级服务商，用于「下级服务商」Tab 演示）
-  // ====== 补充 tm-001 演示数据 ======
+  // ====== tm-001 张建国（超管，sp-001）=====
+  {
+    id: 'M-20260115-00001', name: '鲜果汇水果店', industry: '生鲜水果',
+    contactPerson: '林老板', contactPhone: '13900001101', status: 'active',
+    serviceProviderId: 'sp-001', creatorId: 'tm-001', creatorName: '张建国', activatedAt: '2026-06-15', createdAt: '2026-01-15',
+    monthlyRevenue: 28000, province: '广东省', city: '深圳市', district: '南山区', address: '科技园路88号',
+    networkStatus: 'approved', alipayAuthStatus: 'verified', wechatAuthStatus: 'verified',
+    settlementType: 'D0', stores: [
+      { id: 's-0101', name: '鲜果汇科技园店', industry: '生鲜水果', address: '科技园路88号', phone: '13900001101', photos: [], merchantId: 'M-20260115-00001', status: 'operating', createdAt: '2026-01-15', deviceIds: [], dailyVoiceCount: 156, qrScanCount: 42, businessStart: '08:00', businessEnd: '22:00' },
+    ],
+  },
+  {
+    id: 'M-20260115-00002', name: '每日鲜生鲜超市', industry: '生鲜水果',
+    contactPerson: '王经理', contactPhone: '13900001102', status: 'active',
+    serviceProviderId: 'sp-001', creatorId: 'tm-001', creatorName: '张建国', activatedAt: '2026-06-20', createdAt: '2026-01-20',
+    monthlyRevenue: 45000, province: '广东省', city: '广州市', district: '天河区', address: '天河路200号',
+    networkStatus: 'approved', alipayAuthStatus: 'verified', wechatAuthStatus: 'verified',
+    settlementType: 'T1', stores: [
+      { id: 's-0102', name: '每日鲜天河店', industry: '其他', address: '天河路200号', phone: '13900001102', photos: [], merchantId: 'M-20260115-00002', status: 'operating', createdAt: '2026-01-20', deviceIds: [], dailyVoiceCount: 210, qrScanCount: 68, businessStart: '07:30', businessEnd: '23:00' },
+    ],
+  },
+  {
+    id: 'M-20260201-00001', name: '美味源小吃店', industry: '餐饮小吃',
+    contactPerson: '陈老板', contactPhone: '13900001103', status: 'active',
+    serviceProviderId: 'sp-001', creatorId: 'tm-001', creatorName: '张建国', activatedAt: '2026-06-25', createdAt: '2026-02-01',
+    monthlyRevenue: 12000, province: '广东省', city: '深圳市', district: '宝安区', address: '西乡大道55号',
+    networkStatus: 'approved', alipayAuthStatus: 'verified', wechatAuthStatus: 'unverified',
+    settlementType: 'D0', stores: [
+      { id: 's-0103', name: '美味源宝安店', industry: '其他', address: '西乡大道55号', phone: '13900001103', photos: [], merchantId: 'M-20260201-00001', status: 'operating', createdAt: '2026-02-01', deviceIds: [], dailyVoiceCount: 95, qrScanCount: 30, businessStart: '09:00', businessEnd: '21:00' },
+    ],
+  },
+  // ====== 历史引用商户（保留原ID，设备和交易数据中有外键引用）=====
+  { id: 'M-20260115-00003', name: '美味源小吃店', industry: '餐饮小吃', contactPerson: '陈老板', contactPhone: '13900001103', status: 'active', serviceProviderId: 'sp-001', creatorId: 'tm-001', creatorName: '张建国', activatedAt: '2026-06-25', createdAt: '2026-02-01', monthlyRevenue: 12000, networkStatus: 'approved', alipayAuthStatus: 'verified', wechatAuthStatus: 'unverified', settlementType: 'D0', stores: [] },
+  { id: 'M-20260115-00004', name: '茶语时光烘焙坊', industry: '茶饮烘焙', contactPerson: '赵姐', contactPhone: '13900002101', status: 'active', serviceProviderId: 'sp-001', creatorId: 'tm-003', creatorName: '王小明', activatedAt: '2026-06-18', createdAt: '2026-03-01', monthlyRevenue: 18000, networkStatus: 'approved', alipayAuthStatus: 'verified', wechatAuthStatus: 'verified', settlementType: 'D0', stores: [] },
+  { id: 'M-20260115-00005', name: '优品便利店', industry: '便利店', contactPerson: '吴先生', contactPhone: '13900002102', status: 'active', serviceProviderId: 'sp-001', creatorId: 'tm-003', creatorName: '王小明', activatedAt: '2026-07-01', createdAt: '2026-04-01', monthlyRevenue: 8500, networkStatus: 'approved', alipayAuthStatus: 'unverified', wechatAuthStatus: 'unverified', stores: [] },
+  { id: 'M-20260115-00006', name: '四季鲜果园', industry: '生鲜水果', contactPerson: '商户联系人', contactPhone: '13900000006', status: 'active', serviceProviderId: 'sp-001', creatorId: 'tm-006', creatorName: '赵阳', activatedAt: '2026-06-01', createdAt: '2026-01-15', monthlyRevenue: 10000, networkStatus: 'approved', alipayAuthStatus: 'unverified', wechatAuthStatus: 'unverified', stores: [] },
+  { id: 'M-20260115-00007', name: '老味道快餐店', industry: '餐饮小吃', contactPerson: '商户联系人', contactPhone: '13900000007', status: 'active', serviceProviderId: 'sp-001', creatorId: 'tm-004', creatorName: '陈丽', activatedAt: '2026-06-01', createdAt: '2026-01-15', monthlyRevenue: 10000, networkStatus: 'approved', alipayAuthStatus: 'unverified', wechatAuthStatus: 'unverified', stores: [] },
+  { id: 'M-20260115-00008', name: '乐享茶饮店', industry: '茶饮烘焙', contactPerson: '商户联系人', contactPhone: '13900000008', status: 'active', serviceProviderId: 'sp-001', creatorId: 'tm-008', creatorName: '周杰', activatedAt: '2026-06-01', createdAt: '2026-01-15', monthlyRevenue: 10000, networkStatus: 'approved', alipayAuthStatus: 'unverified', wechatAuthStatus: 'unverified', stores: [] },
+  { id: 'M-20260115-00009', name: '新潮服装店', industry: '服装零售', contactPerson: '商户联系人', contactPhone: '13900000009', status: 'active', serviceProviderId: 'sp-001', creatorId: 'tm-006', creatorName: '赵阳', activatedAt: '2026-06-01', createdAt: '2026-01-15', monthlyRevenue: 10000, networkStatus: 'approved', alipayAuthStatus: 'unverified', wechatAuthStatus: 'unverified', stores: [] },
+  { id: 'M-20260115-00010', name: '美佳美容养生馆', industry: '美业养生', contactPerson: '商户联系人', contactPhone: '13900000010', status: 'active', serviceProviderId: 'sp-001', creatorId: 'tm-004', creatorName: '陈丽', activatedAt: '2026-06-01', createdAt: '2026-01-15', monthlyRevenue: 10000, networkStatus: 'approved', alipayAuthStatus: 'unverified', wechatAuthStatus: 'unverified', stores: [] },
+  { id: 'M-20260115-00011', name: '兴旺生鲜批发', industry: '生鲜水果', contactPerson: '商户联系人', contactPhone: '13900000011', status: 'active', serviceProviderId: 'sp-001', creatorId: 'tm-001', creatorName: '张建国', activatedAt: '2026-06-01', createdAt: '2026-01-15', monthlyRevenue: 10000, networkStatus: 'approved', alipayAuthStatus: 'unverified', wechatAuthStatus: 'unverified', stores: [] },
+  { id: 'M-20260120-00001', name: '精品便利店', industry: '便利店', contactPerson: '商户联系人', contactPhone: '13900000001', status: 'active', serviceProviderId: 'sp-001', creatorId: 'tm-008', creatorName: '周杰', activatedAt: '2026-06-01', createdAt: '2026-01-15', monthlyRevenue: 10000, networkStatus: 'approved', alipayAuthStatus: 'unverified', wechatAuthStatus: 'unverified', stores: [] },
+  // ====== tm-001 张建国（超管，sp-001）新商户 ======
+  {
+    id: 'M-20260301-00001', name: '茶语时光烘焙坊', industry: '茶饮烘焙',
+    contactPerson: '赵姐', contactPhone: '13900002101', status: 'active',
+    serviceProviderId: 'sp-001', creatorId: 'tm-003', creatorName: '王小明', activatedAt: '2026-06-18', createdAt: '2026-03-01',
+    monthlyRevenue: 18000, province: '广东省', city: '深圳市', district: '福田区', address: '华强北路100号',
+    networkStatus: 'approved', alipayAuthStatus: 'verified', wechatAuthStatus: 'verified',
+    settlementType: 'D0', stores: [
+      { id: 's-0301', name: '茶语时光华强北店', industry: '茶饮烘焙', address: '华强北路100号', phone: '13900002101', photos: [], merchantId: 'M-20260301-00001', status: 'operating', createdAt: '2026-03-01', deviceIds: [], dailyVoiceCount: 120, qrScanCount: 35, businessStart: '08:30', businessEnd: '21:30' },
+    ],
+  },
+  {
+    id: 'M-20260401-00001', name: '乐享便利店', industry: '便利店',
+    contactPerson: '吴先生', contactPhone: '13900002102', status: 'active',
+    serviceProviderId: 'sp-001', creatorId: 'tm-003', creatorName: '王小明', activatedAt: '2026-07-01', createdAt: '2026-04-01',
+    monthlyRevenue: 8500, province: '广东省', city: '东莞市', district: '南城区', address: '鸿福路66号',
+    networkStatus: 'approved', alipayAuthStatus: 'unverified', wechatAuthStatus: 'unverified',
+    stores: [
+      { id: 's-0302', name: '乐享便利店南城店', industry: '便利店', address: '鸿福路66号', phone: '13900002102', photos: [], merchantId: 'M-20260401-00001', status: 'operating', createdAt: '2026-04-01', deviceIds: [], dailyVoiceCount: 52, qrScanCount: 18, businessStart: '06:00', businessEnd: '23:59' },
+    ],
+  },
+  {
+    id: 'M-20260501-00001', name: '好味来砂锅粥', industry: '餐饮小吃',
+    contactPerson: '刘大厨', contactPhone: '13900002103', status: 'active',
+    serviceProviderId: 'sp-001', creatorId: 'tm-003', creatorName: '王小明', activatedAt: '2026-07-03', createdAt: '2026-05-01',
+    monthlyRevenue: 22000, province: '广东省', city: '深圳市', district: '龙岗区', address: '龙城大道120号',
+    networkStatus: 'pending', alipayAuthStatus: 'unverified', wechatAuthStatus: 'unverified',
+    stores: [
+      { id: 's-0303', name: '好味来龙岗店', industry: '其他', address: '龙城大道120号', phone: '13900002103', photos: [], merchantId: 'M-20260501-00001', status: 'operating', createdAt: '2026-05-01', deviceIds: [], dailyVoiceCount: 88, qrScanCount: 25, businessStart: '10:00', businessEnd: '02:00' },
+    ],
+  },
+  // ====== tm-004 陈丽（业务员，sp-001）=====
+  {
+    id: 'M-20260315-00001', name: '丽人美发沙龙', industry: '美业养生',
+    contactPerson: '陈女士', contactPhone: '13900003101', status: 'active',
+    serviceProviderId: 'sp-001', creatorId: 'tm-004', creatorName: '陈丽', activatedAt: '2026-06-22', createdAt: '2026-03-15',
+    monthlyRevenue: 15000, province: '广东省', city: '深圳市', district: '罗湖区', address: '深南东路300号',
+    networkStatus: 'approved', alipayAuthStatus: 'verified', wechatAuthStatus: 'verified',
+    settlementType: 'T1', stores: [
+      { id: 's-0401', name: '丽人美发罗湖店', industry: '其他', address: '深南东路300号', phone: '13900003101', photos: [], merchantId: 'M-20260315-00001', status: 'operating', createdAt: '2026-03-15', deviceIds: [], dailyVoiceCount: 65, qrScanCount: 12, businessStart: '09:30', businessEnd: '21:00' },
+    ],
+  },
+  {
+    id: 'M-20260601-00001', name: '潮人服装店', industry: '服装零售',
+    contactPerson: '周店长', contactPhone: '13900003102', status: 'active',
+    serviceProviderId: 'sp-001', creatorId: 'tm-004', creatorName: '陈丽', activatedAt: '2026-07-02', createdAt: '2026-06-01',
+    monthlyRevenue: 9500, province: '广东省', city: '深圳市', district: '南山区', address: '海岸城购物中心2F',
+    networkStatus: 'approved', alipayAuthStatus: 'unverified', wechatAuthStatus: 'unverified',
+    stores: [
+      { id: 's-0402', name: '潮人服装海岸城店', industry: '服装零售', address: '海岸城购物中心2F', phone: '13900003102', photos: [], merchantId: 'M-20260601-00001', status: 'operating', createdAt: '2026-06-01', deviceIds: [], dailyVoiceCount: 28, qrScanCount: 8, businessStart: '10:00', businessEnd: '22:00' },
+    ],
+  },
+  // ====== tm-006 赵阳（业务员，sp-001）=====
+  {
+    id: 'M-20260415-00001', name: '风味烧烤城', industry: '餐饮小吃',
+    contactPerson: '马老板', contactPhone: '13900004101', status: 'active',
+    serviceProviderId: 'sp-001', creatorId: 'tm-006', creatorName: '赵阳', activatedAt: '2026-06-28', createdAt: '2026-04-15',
+    monthlyRevenue: 32000, province: '广东省', city: '深圳市', district: '龙华区', address: '民治大道188号',
+    networkStatus: 'approved', alipayAuthStatus: 'verified', wechatAuthStatus: 'verified',
+    settlementType: 'D0', stores: [
+      { id: 's-0601', name: '风味烧烤龙华店', industry: '餐饮小吃', address: '民治大道188号', phone: '13900004101', photos: [], merchantId: 'M-20260415-00001', status: 'operating', createdAt: '2026-04-15', deviceIds: [], dailyVoiceCount: 145, qrScanCount: 55, businessStart: '17:00', businessEnd: '03:00' },
+    ],
+  },
+  {
+    id: 'M-20260701-00001', name: '鲜果汇龙华分店', industry: '生鲜水果',
+    contactPerson: '黄姐', contactPhone: '13900004102', status: 'active',
+    serviceProviderId: 'sp-001', creatorId: 'tm-006', creatorName: '赵阳', activatedAt: '2026-07-05', createdAt: '2026-07-01',
+    monthlyRevenue: 16000, province: '广东省', city: '深圳市', district: '龙华区', address: '清湖路50号',
+    networkStatus: 'not_started', alipayAuthStatus: 'unverified', wechatAuthStatus: 'unverified',
+    stores: [
+      { id: 's-0602', name: '鲜果汇清湖店', industry: '生鲜水果', address: '清湖路50号', phone: '13900004102', photos: [], merchantId: 'M-20260701-00001', status: 'operating', createdAt: '2026-07-01', deviceIds: [], dailyVoiceCount: 78, qrScanCount: 22, businessStart: '07:00', businessEnd: '22:00' },
+    ],
+  },
+  // ====== tm-008 周杰（业务员，sp-001）=====
+  {
+    id: 'M-20260515-00001', name: '智慧咖啡馆', industry: '茶饮烘焙',
+    contactPerson: '孙经理', contactPhone: '13900005101', status: 'active',
+    serviceProviderId: 'sp-001', creatorId: 'tm-008', creatorName: '周杰', activatedAt: '2026-07-03', createdAt: '2026-05-15',
+    monthlyRevenue: 25000, province: '广东省', city: '广州市', district: '越秀区', address: '北京路88号',
+    networkStatus: 'approved', alipayAuthStatus: 'verified', wechatAuthStatus: 'verified',
+    settlementType: 'T1', stores: [
+      { id: 's-0801', name: '智慧咖啡北京路店', industry: '茶饮烘焙', address: '北京路88号', phone: '13900005101', photos: [], merchantId: 'M-20260515-00001', status: 'operating', createdAt: '2026-05-15', deviceIds: [], dailyVoiceCount: 185, qrScanCount: 60, businessStart: '08:00', businessEnd: '23:00' },
+    ],
+  },
+  {
+    id: 'M-20260615-00001', name: '悦读时光书吧', industry: '其他',
+    contactPerson: '郑老师', contactPhone: '13900005102', status: 'active',
+    serviceProviderId: 'sp-001', creatorId: 'tm-008', creatorName: '周杰', activatedAt: '2026-07-04', createdAt: '2026-06-15',
+    monthlyRevenue: 5500, province: '广东省', city: '深圳市', district: '南山区', address: '学府路12号',
+    networkStatus: 'not_started', alipayAuthStatus: 'unverified', wechatAuthStatus: 'unverified',
+    stores: [
+      { id: 's-0802', name: '悦读书吧南山店', industry: '其他', address: '学府路12号', phone: '13900005102', photos: [], merchantId: 'M-20260615-00001', status: 'operating', createdAt: '2026-06-15', deviceIds: [], dailyVoiceCount: 15, qrScanCount: 5, businessStart: '09:00', businessEnd: '21:00' },
+    ],
+  },
+  // ====== tm-011 张建国 operator角色（sp-008，下级服务商）=====
+  {
+    id: 'M-20260701-00002', name: '鲜美来海鲜餐厅', industry: '餐饮小吃',
+    contactPerson: '何老板', contactPhone: '13900006101', status: 'active',
+    serviceProviderId: 'sp-008', creatorId: 'tm-011', creatorName: '张建国', activatedAt: '2026-07-03', createdAt: '2026-07-01',
+    monthlyRevenue: 42000, province: '广东省', city: '深圳市', district: '福田区', address: '上步南路40号',
+    networkStatus: 'approved', alipayAuthStatus: 'verified', wechatAuthStatus: 'verified',
+    settlementType: 'D0', stores: [
+      { id: 's-1101', name: '鲜美来福田店', industry: '其他', address: '上步南路40号', phone: '13900006101', photos: [], merchantId: 'M-20260701-00002', status: 'operating', createdAt: '2026-07-01', deviceIds: [], dailyVoiceCount: 230, qrScanCount: 72, businessStart: '11:00', businessEnd: '01:00' },
+    ],
+  },
+  {
+    id: 'M-20260703-00001', name: '老街烧烤店', industry: '餐饮小吃',
+    contactPerson: '杨哥', contactPhone: '13900006102', status: 'active',
+    serviceProviderId: 'sp-008', creatorId: 'tm-011', creatorName: '张建国', activatedAt: '2026-07-05', createdAt: '2026-07-03',
+    monthlyRevenue: 18500, province: '广东省', city: '深圳市', district: '宝安区', address: '新安二路78号',
+    networkStatus: 'not_started', alipayAuthStatus: 'unverified', wechatAuthStatus: 'unverified',
+    stores: [
+      { id: 's-1102', name: '老街烧烤宝安店', industry: '餐饮小吃', address: '新安二路78号', phone: '13900006102', photos: [], merchantId: 'M-20260703-00001', status: 'operating', createdAt: '2026-07-03', deviceIds: [], dailyVoiceCount: 105, qrScanCount: 38, businessStart: '17:00', businessEnd: '03:00' },
+    ],
+  },
+  // ====== tm-012 张建国 finance角色（sp-009，下级服务商）=====
+  {
+    id: 'M-20260704-00001', name: '阳光健身俱乐部', industry: '其他',
+    contactPerson: '潘教练', contactPhone: '13900007101', status: 'active',
+    serviceProviderId: 'sp-009', creatorId: 'tm-012', creatorName: '张建国', activatedAt: '2026-07-06', createdAt: '2026-07-04',
+    monthlyRevenue: 35000, province: '广东省', city: '深圳市', district: '南山区', address: '桃园路66号',
+    networkStatus: 'approved', alipayAuthStatus: 'verified', wechatAuthStatus: 'verified',
+    settlementType: 'T1', stores: [
+      { id: 's-1201', name: '阳光健身南山店', industry: '美业养生', address: '桃园路66号', phone: '13900007101', photos: [], merchantId: 'M-20260704-00001', status: 'operating', createdAt: '2026-07-04', deviceIds: [], dailyVoiceCount: 90, qrScanCount: 20, businessStart: '07:00', businessEnd: '22:00' },
+    ],
+  },
+  {
+    id: 'M-20260705-00001', name: '粤港茶餐厅', industry: '餐饮小吃',
+    contactPerson: '李经理', contactPhone: '13900007102', status: 'active',
+    serviceProviderId: 'sp-009', creatorId: 'tm-012', creatorName: '张建国', activatedAt: '2026-07-07', createdAt: '2026-07-05',
+    monthlyRevenue: 28000, province: '广东省', city: '广州市', district: '番禺区', address: '市桥街100号',
+    networkStatus: 'not_started', alipayAuthStatus: 'unverified', wechatAuthStatus: 'unverified',
+    stores: [
+      { id: 's-1202', name: '粤港茶餐厅番禺店', industry: '餐饮小吃', address: '市桥街100号', phone: '13900007102', photos: [], merchantId: 'M-20260705-00001', status: 'operating', createdAt: '2026-07-05', deviceIds: [], dailyVoiceCount: 112, qrScanCount: 35, businessStart: '07:00', businessEnd: '22:00' },
+    ],
+  },
 ];
 
 // ==================== AI 订阅订单 ====================
@@ -174,38 +346,38 @@ export const mockSubscriptionOrders: SubscriptionOrder[] = [
   // ====== 今日/本月新增订阅（作业概览演示用） ======
   {
     id: 'SO-20260705-00001', orderNo: 'SO-20260705-00001',
-    merchantId: 'M-20260705-00001', merchantName: '鲜果汇南山分店',
+    merchantId: 'M-20260115-00001', merchantName: '鲜果汇南山分店',
     orderType: 'new', subscriptionPeriod: '3m',
     amount: 900, startDate: '2026-07-05', endDate: '2026-10-05', status: 'active', creatorId: 'tm-001', createdAt: '2026-07-05T10:00:00Z',
   },
   {
     id: 'SO-20260705-00002', orderNo: 'SO-20260705-00002',
-    merchantId: 'M-20260705-00002', merchantName: '老街烧烤店',
+    merchantId: 'M-20260703-00001', merchantName: '老街烧烤店',
     orderType: 'new', subscriptionPeriod: '6m',
     amount: 1500, startDate: '2026-07-05', endDate: '2027-01-05', status: 'active', creatorId: 'tm-004', createdAt: '2026-07-05T11:30:00Z',
   },
   {
     id: 'SO-20260703-00001', orderNo: 'SO-20260703-00001',
-    merchantId: 'M-20260701-00001', merchantName: '鲜美来海鲜餐厅',
+    merchantId: 'M-20260701-00002', merchantName: '鲜美来海鲜餐厅',
     orderType: 'new', subscriptionPeriod: '1y',
     amount: 3200, startDate: '2026-07-03', endDate: '2027-07-03', status: 'active', creatorId: 'tm-001', createdAt: '2026-07-03T09:00:00Z',
   },
   {
     id: 'SO-20260705-00003', orderNo: 'SO-20260705-00003',
-    merchantId: 'M-20260705-00003', merchantName: '智慧咖啡馆',
+    merchantId: 'M-20260515-00001', merchantName: '智慧咖啡馆',
     orderType: 'new', subscriptionPeriod: '3m',
     amount: 900, startDate: '2026-07-05', endDate: '2026-10-05', status: 'active', creatorId: 'tm-008', createdAt: '2026-07-05T14:00:00Z',
   },
   // ====== 补充 tm-001 演示订阅数据 ======
   {
     id: 'SO-20260705-00004', orderNo: 'SO-20260705-00004',
-    merchantId: 'M-20260705-00005', merchantName: '粤港茶餐厅',
+    merchantId: 'M-20260705-00001', merchantName: '粤港茶餐厅',
     orderType: 'new', subscriptionPeriod: '1y',
     amount: 3200, startDate: '2026-07-05', endDate: '2027-07-05', status: 'active', creatorId: 'tm-001', createdAt: '2026-07-05T16:00:00Z',
   },
   {
     id: 'SO-20260705-00005', orderNo: 'SO-20260705-00005',
-    merchantId: 'M-20260705-00006', merchantName: '阳光健身俱乐部',
+    merchantId: 'M-20260704-00001', merchantName: '阳光健身俱乐部',
     orderType: 'new', subscriptionPeriod: '6m',
     amount: 1500, startDate: '2026-07-05', endDate: '2027-01-05', status: 'active', creatorId: 'tm-001', createdAt: '2026-07-05T16:30:00Z',
   },
@@ -394,7 +566,6 @@ export const mockPermissions: Permission[] = [
   { id: 'perm-020', code: 'team:edit', name: '编辑人员账号', module: '人员账号', type: 'function' },
   { id: 'perm-021', code: 'team:close', name: '关停人员账号', module: '人员账号', type: 'function' },
   { id: 'perm-022', code: 'team:detail', name: '查看人员详情', module: '人员账号', type: 'function' },
-  { id: 'perm-023', code: 'team:real_name_auth', name: '发起实名认证', module: '人员账号', type: 'function' },
   // 角色权限
   { id: 'perm-024', code: 'role:view', name: '查看角色权限', module: '角色权限', type: 'function' },
   { id: 'perm-025', code: 'role:create', name: '新增角色', module: '角色权限', type: 'function' },
@@ -546,6 +717,24 @@ export const mockProcurementApprovals: ProcurementApproval[] = [
 
 // ==================== 工作台交易流水 ====================
 export const mockTransactions: Transaction[] = [
+  // 今日（2026-07-08）交易
+  { id: 'txn-001', merchantId: 'M-20260115-00001', merchantName: '鲜果汇水果店', storeId: 's-0101', storeName: '鲜果汇科技园店', amount: 385000, count: 42, serviceProviderId: 'sp-001', creatorId: 'tm-001', createdAt: '2026-07-08' },
+  { id: 'txn-002', merchantId: 'M-20260115-00002', merchantName: '每日鲜生鲜超市', storeId: 's-0102', storeName: '每日鲜天河店', amount: 512000, count: 68, serviceProviderId: 'sp-001', creatorId: 'tm-001', createdAt: '2026-07-08' },
+  { id: 'txn-003', merchantId: 'M-20260201-00001', merchantName: '美味源小吃店', storeId: 's-0103', storeName: '美味源宝安店', amount: 186000, count: 35, serviceProviderId: 'sp-001', creatorId: 'tm-001', createdAt: '2026-07-08' },
+  { id: 'txn-004', merchantId: 'M-20260301-00001', merchantName: '茶语时光烘焙坊', storeId: 's-0301', storeName: '茶语时光华强北店', amount: 225000, count: 48, serviceProviderId: 'sp-001', creatorId: 'tm-003', createdAt: '2026-07-08' },
+  { id: 'txn-005', merchantId: 'M-20260415-00001', merchantName: '风味烧烤城', storeId: 's-0601', storeName: '风味烧烤龙华店', amount: 398000, count: 55, serviceProviderId: 'sp-001', creatorId: 'tm-006', createdAt: '2026-07-08' },
+  // 昨日交易
+  { id: 'txn-006', merchantId: 'M-20260115-00001', merchantName: '鲜果汇水果店', storeId: 's-0101', storeName: '鲜果汇科技园店', amount: 350000, count: 38, serviceProviderId: 'sp-001', creatorId: 'tm-001', createdAt: '2026-07-07' },
+  { id: 'txn-007', merchantId: 'M-20260115-00002', merchantName: '每日鲜生鲜超市', storeId: 's-0102', storeName: '每日鲜天河店', amount: 480000, count: 62, serviceProviderId: 'sp-001', creatorId: 'tm-001', createdAt: '2026-07-07' },
+  { id: 'txn-008', merchantId: 'M-20260501-00001', merchantName: '好味来砂锅粥', storeId: 's-0303', storeName: '好味来龙岗店', amount: 275000, count: 40, serviceProviderId: 'sp-001', creatorId: 'tm-003', createdAt: '2026-07-07' },
+  { id: 'txn-009', merchantId: 'M-20260315-00001', merchantName: '丽人美发沙龙', storeId: 's-0401', storeName: '丽人美发罗湖店', amount: 162000, count: 22, serviceProviderId: 'sp-001', creatorId: 'tm-004', createdAt: '2026-07-07' },
+  // 本月早期交易
+  { id: 'txn-010', merchantId: 'M-20260515-00001', merchantName: '智慧咖啡馆', storeId: 's-0801', storeName: '智慧咖啡北京路店', amount: 310000, count: 52, serviceProviderId: 'sp-001', creatorId: 'tm-008', createdAt: '2026-07-05' },
+  { id: 'txn-011', merchantId: 'M-20260401-00001', merchantName: '乐享便利店', storeId: 's-0302', storeName: '乐享便利店南城店', amount: 95000, count: 28, serviceProviderId: 'sp-001', creatorId: 'tm-003', createdAt: '2026-07-03' },
+  { id: 'txn-012', merchantId: 'M-20260601-00001', merchantName: '潮人服装店', storeId: 's-0402', storeName: '潮人服装海岸城店', amount: 128000, count: 18, serviceProviderId: 'sp-001', creatorId: 'tm-004', createdAt: '2026-07-02' },
+  { id: 'txn-013', merchantId: 'M-20260415-00001', merchantName: '风味烧烤城', storeId: 's-0601', storeName: '风味烧烤龙华店', amount: 420000, count: 58, serviceProviderId: 'sp-001', creatorId: 'tm-006', createdAt: '2026-07-01' },
+  { id: 'txn-014', merchantId: 'M-20260115-00001', merchantName: '鲜果汇水果店', storeId: 's-0101', storeName: '鲜果汇科技园店', amount: 320000, count: 36, serviceProviderId: 'sp-001', creatorId: 'tm-001', createdAt: '2026-07-01' },
+  { id: 'txn-015', merchantId: 'M-20260115-00002', merchantName: '每日鲜生鲜超市', storeId: 's-0102', storeName: '每日鲜天河店', amount: 450000, count: 60, serviceProviderId: 'sp-001', creatorId: 'tm-001', createdAt: '2026-07-01' },
 ];
 
 // ==================== 工作台待办事项 ====================
@@ -654,10 +843,22 @@ export const mockMessages: Message[] = [
 
 // ==================== 工作台收益记录 ====================
 export const mockEarnings: Earning[] = [
-  // 今日交易分佣
+  // 今日交易分佣（按交易笔数 × 固定佣金计算）
+  { id: 'earn-001', type: 'transaction_commission', amount: 1860000, merchantId: 'M-20260115-00001', merchantName: '鲜果汇水果店', serviceProviderId: 'sp-001', creatorId: 'tm-001', createdAt: '2026-07-08', settledAt: null },
+  { id: 'earn-002', type: 'transaction_commission', amount: 2240000, merchantId: 'M-20260115-00002', merchantName: '每日鲜生鲜超市', serviceProviderId: 'sp-001', creatorId: 'tm-001', createdAt: '2026-07-08', settledAt: null },
+  { id: 'earn-003', type: 'transaction_commission', amount: 1680000, merchantId: 'M-20260201-00001', merchantName: '美味源小吃店', serviceProviderId: 'sp-001', creatorId: 'tm-001', createdAt: '2026-07-08', settledAt: null },
   // 本月交易分佣
-  // AI 订阅分佣
-  // 硬件激励
+  { id: 'earn-004', type: 'transaction_commission', amount: 1850000, merchantId: 'M-20260115-00001', merchantName: '鲜果汇水果店', serviceProviderId: 'sp-001', creatorId: 'tm-001', createdAt: '2026-07-07', settledAt: null },
+  { id: 'earn-005', type: 'transaction_commission', amount: 2100000, merchantId: 'M-20260115-00002', merchantName: '每日鲜生鲜超市', serviceProviderId: 'sp-001', creatorId: 'tm-001', createdAt: '2026-07-05', settledAt: null },
+  { id: 'earn-006', type: 'transaction_commission', amount: 1520000, merchantId: 'M-20260515-00001', merchantName: '智慧咖啡馆', serviceProviderId: 'sp-001', creatorId: 'tm-008', createdAt: '2026-07-03', settledAt: null },
+  // AI 订阅分佣（按订阅金额的 10% 计算）
+  { id: 'earn-007', type: 'ai_subscription_commission', amount: 90000, merchantId: 'M-20260115-00001', merchantName: '鲜果汇水果店', orderId: 'SO-20260705-00001', serviceProviderId: 'sp-001', creatorId: 'tm-001', createdAt: '2026-07-05', settledAt: null },
+  { id: 'earn-008', type: 'ai_subscription_commission', amount: 90000, merchantId: 'M-20260515-00001', merchantName: '智慧咖啡馆', orderId: 'SO-20260705-00003', serviceProviderId: 'sp-001', creatorId: 'tm-008', createdAt: '2026-07-05', settledAt: null },
+  { id: 'earn-009', type: 'ai_subscription_commission', amount: 320000, merchantId: 'M-20260701-00002', merchantName: '鲜美来海鲜餐厅', orderId: 'SO-20260703-00001', serviceProviderId: 'sp-001', creatorId: 'tm-001', createdAt: '2026-07-03', settledAt: null },
+  // 硬件激励（每台设备激活激励 100 元）
+  { id: 'earn-010', type: 'hardware_incentive', amount: 30000, merchantId: 'M-20260701-00001', merchantName: '鲜果汇龙华分店', serviceProviderId: 'sp-001', creatorId: 'tm-006', createdAt: '2026-07-05', settledAt: null },
+  { id: 'earn-011', type: 'hardware_incentive', amount: 10000, merchantId: 'M-20260401-00001', merchantName: '乐享便利店', serviceProviderId: 'sp-001', creatorId: 'tm-003', createdAt: '2026-07-03', settledAt: null },
+  { id: 'earn-012', type: 'hardware_incentive', amount: 10000, merchantId: 'M-20260415-00001', merchantName: '风味烧烤城', serviceProviderId: 'sp-001', creatorId: 'tm-006', createdAt: '2026-07-02', settledAt: null },
 ];
 
 // ==================== 电子协议 ====================
@@ -702,11 +903,11 @@ export const mockAgreements: Agreement[] = [
 // ==================== 统一操作日志（留存全部账号日志，App 端按 userId 筛选）====================
 export const mockOperationLogs: OperationLog[] = [
   // ===== 登录（5条）=====
-  { id: 'oplog-login-001', type: 'login', action: '密码登录', targetType: '系统', userId: 'tm-001', userName: '张建国', phone: '13800001001', serviceProviderId: 'sp-001', ip: '113.88.12.34', device: 'iPhone 15 Pro / iOS 18', location: '广东省深圳市', result: 'success', loginMethod: 'password', sessionId: 'sess-a1b2c3d4', agreementVersion: '1.0', createdAt: '2026-07-02 08:30:00' },
-  { id: 'oplog-login-002', type: 'login', action: '密码登录', targetType: '系统', userId: 'tm-001', userName: '张建国', phone: '13800001001', serviceProviderId: 'sp-001', ip: '113.88.12.34', device: 'iPhone 15 Pro / iOS 18', location: '广东省深圳市', result: 'success', loginMethod: 'password', sessionId: 'sess-e5f6g7h8', agreementVersion: '1.0', createdAt: '2026-07-01 18:20:00' },
-  { id: 'oplog-login-003', type: 'login', action: '短信验证码登录', targetType: '系统', userId: 'tm-002', userName: '李伟', phone: '13800001002', serviceProviderId: 'sp-002', ip: '116.23.45.67', device: 'Android / Chrome', location: '广东省广州市', result: 'success', loginMethod: 'sms', sessionId: 'sess-i9j0k1l2', agreementVersion: '1.0', createdAt: '2026-07-01 09:15:00' },
-  { id: 'oplog-login-004', type: 'login', action: '密码登录', targetType: '系统', userId: 'tm-003', userName: '王小明', phone: '13800001003', serviceProviderId: 'sp-003', ip: '119.34.56.78', device: 'Windows / Edge', location: '广东省深圳市', result: 'fail', detail: '密码错误', loginMethod: 'password', createdAt: '2026-06-30 14:10:00' },
-  { id: 'oplog-login-005', type: 'login', action: '短信验证码登录', targetType: '系统', userId: 'tm-004', userName: '陈丽', phone: '13800001004', serviceProviderId: 'sp-004', ip: '120.45.67.89', device: 'iPhone 14 / iOS 17', location: '广东省东莞市', result: 'success', loginMethod: 'sms', sessionId: 'sess-m3n4o5p6', agreementVersion: '1.0', createdAt: '2026-06-28 10:05:00' },
+  { id: 'oplog-login-001', type: 'login', action: '密码登录', targetType: '系统', userId: 'tm-001', userName: '张建国', phone: '13800001001', serviceProviderId: 'sp-001', ip: '113.88.12.34', device: 'iPhone 15 Pro / iOS 18', location: '广东省深圳市', result: 'success', loginMethod: 'password', sessionId: 'sess-a1b2c3d4', agreementVersion: '1.0.0', createdAt: '2026-07-02 08:30:00' },
+  { id: 'oplog-login-002', type: 'login', action: '密码登录', targetType: '系统', userId: 'tm-001', userName: '张建国', phone: '13800001001', serviceProviderId: 'sp-001', ip: '113.88.12.34', device: 'iPhone 15 Pro / iOS 18', location: '广东省深圳市', result: 'success', loginMethod: 'password', sessionId: 'sess-e5f6g7h8', agreementVersion: '1.0.0', createdAt: '2026-07-01 18:20:00' },
+  { id: 'oplog-login-003', type: 'login', action: '短信验证码登录', targetType: '系统', userId: 'tm-002', userName: '李伟', phone: '13800001002', serviceProviderId: 'sp-001', ip: '116.23.45.67', device: 'Android / Chrome', location: '广东省广州市', result: 'success', loginMethod: 'sms', sessionId: 'sess-i9j0k1l2', agreementVersion: '1.0.0', createdAt: '2026-07-01 09:15:00' },
+  { id: 'oplog-login-004', type: 'login', action: '密码登录', targetType: '系统', userId: 'tm-003', userName: '王小明', phone: '13800001003', serviceProviderId: 'sp-001', ip: '119.34.56.78', device: 'Windows / Edge', location: '广东省深圳市', result: 'fail', detail: '密码错误', loginMethod: 'password', createdAt: '2026-06-30 14:10:00' },
+  { id: 'oplog-login-005', type: 'login', action: '短信验证码登录', targetType: '系统', userId: 'tm-004', userName: '陈丽', phone: '13800001004', serviceProviderId: 'sp-001', ip: '120.45.67.89', device: 'iPhone 14 / iOS 17', location: '广东省东莞市', result: 'success', loginMethod: 'sms', sessionId: 'sess-m3n4o5p6', agreementVersion: '1.0.0', createdAt: '2026-06-28 10:05:00' },
 
   // ===== 商户管理（6条）=====
   { id: 'oplog-mer-001', type: 'merchant', action: '新增商户', targetType: '商户', targetId: 'M-20260630-00002', targetName: '阳光便利店', userId: 'tm-001', userName: '张建国', phone: '13800001001', ip: '113.88.12.34', device: 'iPhone 15 Pro / iOS 18', location: '广东省深圳市', result: 'success', createdAt: '2026-07-01 14:30:00' },
@@ -869,5 +1070,169 @@ export const mockTodayNewStoreCount = 5;
 // 商户审核
 export const mockMerchantAuditFailed = 4;
 export const mockMerchantNetworkSuccess = 128;
+
+// ==================== 旺宝精灵数据中心 Mock ====================
+
+// 异常提醒明细列表
+export interface AiAlertItem {
+  id: string
+  type: 'risk' | 'device' | 'cert' | 'other'
+  level: 'high' | 'medium' | 'low'
+  merchantName: string
+  description: string
+  createdAt: string
+}
+
+export const mockAiAlerts: AiAlertItem[] = [
+  { id: 'alert-001', type: 'risk', level: 'high', merchantName: '鲜美来海鲜餐厅', description: '近7日语音播放量骤降80%，疑似设备故障', createdAt: '2026-07-07 09:30' },
+  { id: 'alert-002', type: 'device', level: 'high', merchantName: '老街烧烤店', description: '设备持续离线超过72小时，请确认是否需要售后维修', createdAt: '2026-07-06 14:15' },
+  { id: 'alert-003', type: 'risk', level: 'medium', merchantName: '粤港茶餐厅', description: '扫码核销率异常低于区域均值50%，建议回访商户', createdAt: '2026-07-06 10:00' },
+  { id: 'alert-004', type: 'cert', level: 'medium', merchantName: '鲜果汇水果店', description: '营业执照将于15天后到期，请及时提醒商户更新', createdAt: '2026-07-05 16:30' },
+  { id: 'alert-005', type: 'risk', level: 'low', merchantName: '乐享茶饮店', description: 'AI订阅试用期将于3天后到期，建议跟进续费转化', createdAt: '2026-07-05 11:00' },
+  { id: 'alert-006', type: 'device', level: 'low', merchantName: '南山数码港', description: '设备固件版本落后2个版本，建议远程升级', createdAt: '2026-07-04 08:45' },
+]
+export const mockAiAlertCount = mockAiAlerts.length
+
+// 即将到期商户明细
+export interface ExpiringMerchantItem {
+  id: string
+  merchantName: string
+  expireType: 'subscription' | 'cert'
+  expireDate: string
+  daysLeft: number
+}
+
+export const mockExpiringMerchants: ExpiringMerchantItem[] = [
+  { id: 'exp-001', merchantName: '鲜果汇水果店', expireType: 'cert', expireDate: '2026-07-23', daysLeft: 15 },
+  { id: 'exp-002', merchantName: '乐享茶饮店', expireType: 'subscription', expireDate: '2026-07-11', daysLeft: 3 },
+  { id: 'exp-003', merchantName: '优品便利店', expireType: 'subscription', expireDate: '2026-07-18', daysLeft: 10 },
+  { id: 'exp-004', merchantName: '茶语时光烘焙坊', expireType: 'cert', expireDate: '2026-08-05', daysLeft: 28 },
+  { id: 'exp-005', merchantName: '新潮服装店', expireType: 'subscription', expireDate: '2026-07-25', daysLeft: 17 },
+  { id: 'exp-006', merchantName: '每日鲜生鲜超市', expireType: 'cert', expireDate: '2026-08-12', daysLeft: 35 },
+  { id: 'exp-007', merchantName: '四季鲜果园', expireType: 'subscription', expireDate: '2026-07-30', daysLeft: 22 },
+]
+export const mockExpiringMerchantCount = mockExpiringMerchants.length
+
+// 月度收入明细（单位分）
+export interface MonthlyRevenueItem {
+  month: string
+  subscriptionRevenue: number
+  deviceRevenue: number
+}
+
+export const mockMonthlyRevenueData: MonthlyRevenueItem[] = [
+  { month: '2026-01', subscriptionRevenue: 9800000, deviceRevenue: 5200000 },
+  { month: '2026-02', subscriptionRevenue: 10200000, deviceRevenue: 4800000 },
+  { month: '2026-03', subscriptionRevenue: 11500000, deviceRevenue: 6500000 },
+  { month: '2026-04', subscriptionRevenue: 10800000, deviceRevenue: 7200000 },
+  { month: '2026-05', subscriptionRevenue: 12100000, deviceRevenue: 7800000 },
+  { month: '2026-06', subscriptionRevenue: 12500000, deviceRevenue: 8100000 },
+  { month: '2026-07', subscriptionRevenue: 12800000, deviceRevenue: 8600000 },
+]
+
+// 月度设备激活趋势
+export interface DeviceActivationTrendItem {
+  month: string
+  newActivated: number
+  cumulative: number
+}
+
+export const mockDeviceActivationTrend: DeviceActivationTrendItem[] = [
+  { month: '2026-01', newActivated: 180, cumulative: 180 },
+  { month: '2026-02', newActivated: 210, cumulative: 390 },
+  { month: '2026-03', newActivated: 260, cumulative: 650 },
+  { month: '2026-04', newActivated: 195, cumulative: 845 },
+  { month: '2026-05', newActivated: 230, cumulative: 1075 },
+  { month: '2026-06', newActivated: 200, cumulative: 1275 },
+  { month: '2026-07', newActivated: 145, cumulative: 1420 },
+]
+
+// 订阅月费收入（单位分）
+export const mockMonthlySubscriptionRevenue = 12800000;
+
+// 设备收入（单位分）
+export const mockDeviceRevenue = 8600000;
+
+// 总商户数（sp-001）
+export const mockTotalMerchantCount = 1950;
+
+// 活跃商户数
+export const mockActiveMerchantCount = 1280;
+
+// 设备激活数
+export const mockDeviceActivatedCount = 1420;
+
+// 试用转付费率
+export const mockTrialToPaidRate = 68.5;
+
+// 续费率
+export const mockRenewalRate = 82.3;
+
+// 流失门店数
+export const mockLostStoreCount = 12;
+
+// ==================== 趋势指标（环比/同比） ====================
+// 核心数据趋势
+export const mockTrialMerchantTrend = '+12.5';       // 商户试用环比
+export const mockSubscriptionTrend = '+8.3';         // 商户订阅环比
+export const mockRenewalTrend = '+15.2';             // 商户续费环比
+export const mockNewStoreTrend = '+22.0';            // 新增门店环比
+
+// 经营概览趋势
+export const mockMerchantDeviceTrend = '+6.8';       // 商户设备数据环比
+export const mockTotalMerchantTrend = '+4.2';        // 总商户数环比
+export const mockActiveMerchantTrend = '+3.5';       // 活跃商户数环比
+
+// 收入概览趋势
+export const mockTotalRevenueTrend = '+18.5';         // 总收入环比
+export const mockMonthlySubRevenueTrend = '+12.1';   // 月费收入环比
+export const mockDeviceRevenueTrend = '+23.8';       // 设备收入环比
+
+// 设备概览趋势
+export const mockDeviceActivatedTrend_val = '+9.6';  // 设备激活数环比
+export const mockTrialToPaidTrend = '+5.2';          // 试用转付费率提升
+export const mockRenewalRateTrend = '+3.1';          // 续费率提升
+
+// 流失门店趋势
+export const mockLostStoreTrend = '-8.0';            // 流失门店数环比（下降好）
+
+// ==================== 核心数据每日趋势 ====================
+export interface CoreDataDailyItem {
+  date: string
+  trialCount: number
+  subscriptionCount: number
+  renewalCount: number
+  newStoreCount: number
+}
+
+export const mockCoreDataDailyTrend: CoreDataDailyItem[] = [
+  { date: '2026-07-01', trialCount: 28, subscriptionCount: 186, renewalCount: 14, newStoreCount: 8 },
+  { date: '2026-07-02', trialCount: 32, subscriptionCount: 192, renewalCount: 18, newStoreCount: 12 },
+  { date: '2026-07-03', trialCount: 35, subscriptionCount: 195, renewalCount: 15, newStoreCount: 10 },
+  { date: '2026-07-04', trialCount: 29, subscriptionCount: 190, renewalCount: 12, newStoreCount: 7 },
+  { date: '2026-07-05', trialCount: 38, subscriptionCount: 198, renewalCount: 20, newStoreCount: 15 },
+  { date: '2026-07-06', trialCount: 41, subscriptionCount: 202, renewalCount: 22, newStoreCount: 11 },
+  { date: '2026-07-07', trialCount: 45, subscriptionCount: 208, renewalCount: 25, newStoreCount: 18 },
+]
+
+// 周期对比数据（今日/昨日、本周/上周、本月/上月）
+export interface CoreDataPeriodCompare {
+  label: string
+  trialCurrent: number
+  trialCompare: number
+  subscriptionCurrent: number
+  subscriptionCompare: number
+  renewalCurrent: number
+  renewalCompare: number
+  newStoreCurrent: number
+  newStoreCompare: number
+}
+
+export const mockCoreDataPeriods: CoreDataPeriodCompare[] = [
+  { label: '今日 vs 昨日', trialCurrent: 45, trialCompare: 41, subscriptionCurrent: 208, subscriptionCompare: 202, renewalCurrent: 25, renewalCompare: 22, newStoreCurrent: 18, newStoreCompare: 11 },
+  { label: '本周 vs 上周', trialCurrent: 248, trialCompare: 195, subscriptionCurrent: 1371, subscriptionCompare: 1310, renewalCurrent: 126, renewalCompare: 108, newStoreCurrent: 81, newStoreCompare: 65 },
+  { label: '本月 vs 上月', trialCurrent: 248, trialCompare: 220, subscriptionCurrent: 1371, subscriptionCompare: 1280, renewalCurrent: 126, renewalCompare: 95, newStoreCurrent: 81, newStoreCompare: 72 },
+]
+
 
 

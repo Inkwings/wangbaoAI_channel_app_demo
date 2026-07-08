@@ -1,12 +1,12 @@
 import { useNavigate } from 'react-router-dom'
-import { ChevronLeft, Store, Plus, Smartphone, ScanLine, Package, Briefcase, Flag, ClipboardCheck, ShoppingBag } from 'lucide-react'
+import { ChevronLeft, Smartphone, Package, Briefcase, Flag, ClipboardCheck, ShoppingBag } from 'lucide-react'
 import { useToast } from '@/components/ui/toast'
 import { useAuth } from '@/hooks/useAuth'
 import { useRoles } from '@/hooks/useRoles'
 
 interface FeatureItem {
   label: string
-  icon: typeof Store
+  icon: typeof Smartphone
   color: string
   route: string
   action?: string
@@ -15,16 +15,9 @@ interface FeatureItem {
 
 const categories: { title: string; items: FeatureItem[] }[] = [
   {
-    title: '商户管理',
-    items: [
-      { label: '新增商户', icon: Plus, color: 'bg-green-500', route: '/app/merchants/register', require: 'merchant:create' },
-    ],
-  },
-  {
     title: '设备管理',
     items: [
       { label: '设备管理', icon: Smartphone, color: 'bg-purple-500', route: '/app/devices', require: 'device:view' },
-      { label: '扫码激活', icon: ScanLine, color: 'bg-blue-500', route: '/app/scan', require: 'device:bind' },
       { label: '设备采购', icon: Package, color: 'bg-indigo-500', route: '/app/business', require: 'business:view' },
     ],
   },

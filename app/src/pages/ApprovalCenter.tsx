@@ -62,6 +62,9 @@ export default function ApprovalCenter() {
             <h1 className="text-base font-semibold">审批中心</h1>
           </div>
         </header>
+        <div className="mx-4 mt-3 px-3 py-2 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-700 leading-relaxed">
+          功能与页面仅做 demo 演示参考，本期 v1.0 版本不做
+        </div>
         <div className="flex flex-col items-center justify-center py-20">
           <ShieldAlert className="w-10 h-10 text-gray-300 mb-2" />
           <div className="text-sm text-gray-400">您没有权限访问审批中心</div>
@@ -133,6 +136,11 @@ export default function ApprovalCenter() {
           <h1 className="text-base font-semibold">审批中心</h1>
         </div>
       </header>
+
+      {/* Demo 提示 */}
+      <div className="mx-4 mt-3 px-3 py-2 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-700 leading-relaxed">
+        功能与页面仅做 demo 演示参考，本期 v1.0 版本不做
+      </div>
 
       <div className="p-4 space-y-3 pb-20">
         {/* search */}

@@ -230,17 +230,20 @@ export function MerchantsProvider({ children }: { children: React.ReactNode }) {
     const newStore: Store = {
       id: newStoreId,
       name: form.storeName,
+      industry: form.storeIndustry,
+      businessStart: form.businessStart,
+      businessEnd: form.businessEnd,
       address: form.storeAddress,
       phone: form.storePhone,
       photos: form.storePhotos,
       merchantId,
       status: 'operating',
       createdAt: now,
-          deviceIds: [],
-          dailyVoiceCount: 0,
-          qrScanCount: 0,
-        };
-        setMerchants(prev => prev.map(m => {
+      deviceIds: [],
+      dailyVoiceCount: 0,
+      qrScanCount: 0,
+    };
+    setMerchants(prev => prev.map(m => {
       if (m.id !== merchantId) return m;
       return { ...m, stores: [...m.stores, newStore] };
     }));
@@ -273,6 +276,8 @@ export function MerchantsProvider({ children }: { children: React.ReactNode }) {
 
   const activateDevice = useCallback((sn: string, merchantId: string, storeId: string) => {
     let found = false;
+    const merchant = merchants.find(m => m.id === merchantId);
+    const merchantName = merchant?.name || null;
     setDevices(prev => prev.map(d => {
       if (d.sn !== sn) return d;
       found = true;
@@ -282,6 +287,7 @@ export function MerchantsProvider({ children }: { children: React.ReactNode }) {
         isBound: true,
         onlineStatus: 'online',
         merchantId,
+        merchantName,
         storeId,
       };
     }));
@@ -302,7 +308,7 @@ export function MerchantsProvider({ children }: { children: React.ReactNode }) {
       }));
     }
     return found;
-  }, [devices]);
+  }, [devices, merchants]);
 
   return (
     <MerchantsContext.Provider

@@ -3,29 +3,6 @@ import type { User, TeamMember, ServiceProvider } from '@/types';
 import { recordAgreementAcceptance } from '@/lib/audit-log';
 import { useTeam } from '@/hooks/useTeam';
 
-// ───────── 协议版本管理 ─────────
-export const CURRENT_AGREEMENT_VERSION = '1.0';
-const AGREEMENT_VERSION_KEY_PREFIX = 'xiaozhan_agreement_version_';
-
-function getAgreedVersion(phone: string): string {
-  try {
-    return localStorage.getItem(AGREEMENT_VERSION_KEY_PREFIX + phone) || '';
-  } catch {
-    return '';
-  }
-}
-
-function setAgreedVersion(phone: string, version: string): void {
-  try {
-    localStorage.setItem(AGREEMENT_VERSION_KEY_PREFIX + phone, version);
-  } catch { /* ignore */ }
-}
-
-function isAgreementUpdateNeeded(phone: string): boolean {
-  const agreed = getAgreedVersion(phone);
-  return !!agreed && agreed !== CURRENT_AGREEMENT_VERSION;
-}
-
 // ───────── 登录态持久化 ─────────
 const SESSION_KEY = 'xiaozhan_session';
 const SESSION_TTL = 7 * 24 * 60 * 60 * 1000;
@@ -123,7 +100,6 @@ interface LoginResult {
   success: boolean;
   message?: string;
   isFirstLogin?: boolean;
-  isAgreementUpdate?: boolean;
   candidates?: AuthCandidate[];
 }
 
@@ -166,7 +142,6 @@ interface AuthState {
   getSwitchCandidates: () => AuthCandidate[];
   switchAccount: (candidate: AuthCandidate) => void;
   resetPassword: (phone: string, code: string, newPassword: string) => Promise<{ success: boolean; message?: string }>;
-  acceptAgreement: () => void;
   completeFirstLogin: () => void;
   logout: () => void;
   checkPhoneChange: (oldPhone: string, newPhone: string, code: string) => Promise<ChangePhoneResult>;
@@ -182,8 +157,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [isFirstLogin, setIsFirstLogin] = useState(false);
   const [loginCandidates, setLoginCandidates] = useState<AuthCandidate[] | null>(null);
 
-  const { teamMembers, serviceProviders } = useTeam();
-  const { migratePhoneData } = useTeam();
+  const { teamMembers, serviceProviders, migratePhoneData } = useTeam();
 
   const buildTeamMemberCandidate = useCallback((member: TeamMember): AuthCandidate => {
     const provider = serviceProviders.find(p => p.id === member.serviceProviderId);
@@ -261,14 +235,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return { success: false, message: '手机号或密码错误' };
     }
 
+    // 记录协议同意审计日志（使用第一个候选人的身份信息）
+    recordAgreementAcceptance(candidates[0]);
+
+    // 手机号首次登录 → 仅触发改密流程（协议已在登录页勾选）
     if (phoneFirstLogin) {
       return { success: true, isFirstLogin: true, candidates };
     }
 
-    if (isAgreementUpdateNeeded(phone)) {
-      return { success: true, isAgreementUpdate: true, candidates };
-    }
-
+    // 非首次登录：单候选直接进入，多候选弹出选择
     if (candidates.length === 1) {
       setLoggedInUser(candidates[0]);
       return { success: true };
@@ -304,12 +279,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return { success: false, message: '手机号未注册' };
     }
 
+    // 记录协议同意审计日志
+    recordAgreementAcceptance(dedup[0]);
+
+    // 手机号首次登录 → 仅触发改密流程
     if (isPhoneFirstLogin(phone)) {
       return { success: true, isFirstLogin: true, candidates: dedup };
-    }
-
-    if (isAgreementUpdateNeeded(phone)) {
-      return { success: true, isAgreementUpdate: true, candidates: dedup };
     }
 
     if (dedup.length === 1) {
@@ -374,13 +349,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return { success: true, message: '密码重置成功' };
   }, [teamMembers, serviceProviders]);
 
-  const acceptAgreement = useCallback(() => {
-    if (user) {
-      setAgreedVersion(user.phone, CURRENT_AGREEMENT_VERSION);
-      recordAgreementAcceptance(user);
-    }
-  }, [user]);
-
   const completeFirstLogin = useCallback(() => {
     setUser(prev => {
       if (prev) markPhoneFirstLoginDone(prev.phone);
@@ -416,14 +384,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
       localStorage.removeItem(FIRST_LOGIN_KEY_PREFIX + oldPhone);
     } catch { /* ignore */ }
-
-    try {
-      const ver = localStorage.getItem(AGREEMENT_VERSION_KEY_PREFIX + oldPhone);
-      if (ver && !isNewRegistered) {
-        localStorage.setItem(AGREEMENT_VERSION_KEY_PREFIX + newPhone, ver);
-      }
-      localStorage.removeItem(AGREEMENT_VERSION_KEY_PREFIX + oldPhone);
-    } catch { /* ignore */ }
   }, [migratePhoneData]);
 
   const logout = useCallback(() => {
@@ -438,9 +398,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     user, isAuthenticated, isFirstLogin, loginCandidates,
     login, smsLogin, sendSmsCode, selectAccount, clearCandidates,
     getSwitchCandidates, switchAccount, resetPassword,
-    acceptAgreement, completeFirstLogin, logout,
+    completeFirstLogin, logout,
     checkPhoneChange, executePhoneMigration,
-  }), [user, isAuthenticated, isFirstLogin, loginCandidates, login, smsLogin, sendSmsCode, selectAccount, clearCandidates, getSwitchCandidates, switchAccount, resetPassword, acceptAgreement, completeFirstLogin, logout, checkPhoneChange, executePhoneMigration]);
+  }), [user, isAuthenticated, isFirstLogin, loginCandidates, login, smsLogin, sendSmsCode, selectAccount, clearCandidates, getSwitchCandidates, switchAccount, resetPassword, completeFirstLogin, logout, checkPhoneChange, executePhoneMigration]);
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
