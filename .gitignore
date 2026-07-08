@@ -1,0 +1,9 @@
+# macOS
+.DS_Store
+
+# WorkBuddy workspace data
+.workbuddy/
+
+# PRD and planning docs (not part of demo source)
+功能目录及优先级.md
+渠道端后台-App端-完整PRD-v2.0.md
